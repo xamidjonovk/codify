@@ -14,7 +14,9 @@ jobs:
         with:
           node-version: 22
       - name: Check skill and links
-        run: node scripts/check.mjs
+        run: |
+          node scripts/check.mjs
+          node --test scripts/compare.test.mjs
       - name: Install into a clean project and compare both copies
         run: |
           cd "$(mktemp -d)"

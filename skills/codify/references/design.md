@@ -42,3 +42,17 @@ to compare desktop and small-screen captures with the approved design. Walk the
 task with a keyboard. Check focus after transitions, announcements, contrast,
 zoom, touch targets and reduced motion against [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/).
 Record manual checks separately from automation.
+
+## Skill selection and production handoff
+
+Check the installed skill registry before adding dependencies. For a new UI, if
+Impeccable or Design Taste is missing, review its linked official source, version,
+requested permissions and scripts. Install project-locally within authorization.
+If unavailable, follow the checks here. Load only the instructions needed now.
+Use reference images and original assets with appropriate rights.
+
+Treat marketing, operational and mobile screens as different contexts. Preserve
+semantic structure, consistent spacing, dark/light contrast where supported,
+responsive behavior and motion preferences. Give every interactive control a real
+state transition. Confirm the selected design still works with a slow API,
+long translations, disabled controls and a screen reader.

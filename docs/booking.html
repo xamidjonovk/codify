@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="codify-mark.png">
+  <title>Codify — Three ways to book the last seat</title>
+  <meta name="description" content="Try three booking flows for one brief. A product engineering skill for Claude Code and Codex.">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; font: 16px Arial, sans-serif; color: #16191c; background: #f6f5f0 }
+    main { max-width: 1220px; margin: auto; padding: 44px 40px }
+    header, nav, .row, .slot, .choice, footer { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+    .brand { display: flex; align-items: center; gap: .26em; font-size: 36px; font-weight: 750; letter-spacing: -.065em }
+    .brand img { width: 54px }
+    a { color: inherit; font-weight: 600; text-underline-offset: 4px }
+    h1 { margin: 50px 0 10px; font-size: clamp(38px,5vw,68px); letter-spacing: -.065em; line-height: 1.04 }
+    p { margin: 0; line-height: 1.45; color: #53575b }
+    .grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin: 34px 0 24px }
+    article { border-radius: 24px; background: var(--paper); padding: 24px; min-width: 0 }
+    h2 { margin: 0 0 24px; font-size: 23px; letter-spacing: -.04em }
+    .letter { display: inline-grid; place-items: center; background: #17191c; color: white; border-radius: 50%;
+      width: 30px; height: 30px; font: bold 16px monospace; margin-right: 10px; vertical-align: 2px }
+    .app { background: white; padding: 22px; border-radius: 16px; box-shadow: 0 6px 14px #352a1012;
+      font-size: 14px; min-height: 322px; display: flex; flex-direction: column; gap: 10px }
+    h3 { font-size: 23px; margin: 0 0 5px; letter-spacing: -.045em }
+    .eyebrow { font: bold 12px monospace; letter-spacing: .04em; color: #62646b }
+    button { color: inherit; border: 0; font: inherit; font-weight: 600; border-radius: 10px; cursor: pointer; background: transparent }
+    button:focus-visible, a:focus-visible { outline: 3px solid #2043d9; outline-offset: 3px }
+    button:hover { filter: brightness(.94); text-decoration: underline }
+    .primary { background: #191b1d; color: white; width: 100%; padding: 14px; margin-top: auto }
+    .choice { padding: 12px; border: 1px solid #ddd; width: 100% }
+    .choice[aria-pressed=true] { background: var(--paper); border-color: #191b1d }
+    .choice[aria-pressed=true]::after { content: '✓' }
+    .choice span { margin-right: auto }
+    small { font-size: 13px; font-weight: normal; display: block; color: #52565d; margin-top: 4px }
+    .row { padding: 11px 0; border-top: 1px solid #eee }
+    .row button, .slot button { background: var(--paper); padding: 10px 12px }
+    .slot { justify-content: start; text-align: left }
+    .slot time { width: 48px; font-variant-numeric: tabular-nums }
+    .slot button { flex: 1; text-align: left; border-left: 4px solid #216e66 }
+    .slot button[aria-pressed=false] { background: #f1f3f5; border-color: #cdd1d5 }
+    .slot button[aria-pressed=true]::after { content: ' ✓' }
+    .description { margin: 20px 0 0; color: #202328; font-size: 15px }
+    .reset { text-decoration: underline; text-underline-offset: 4px; padding: 6px 0 }
+    footer { margin-top: 44px; border-top: 1px solid #d2d2cd; padding-top: 20px; flex-wrap: wrap }
+    .done { display: grid; place-items: center; width: 62px; height: 62px; font-size: 30px; border-radius: 50%; background: var(--paper) }
+    @media(max-width: 1020px) {
+      main { padding: 30px 18px; max-width: 550px }
+      .grid { grid-template-columns: 1fr }
+      article { padding: 18px }
+      .app { padding: 18px; min-height: 300px }
+      nav { align-items: start; flex-direction: column }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="brand" href="./"><img src="codify-mark.png" alt="">Codify</a>
+    <a href="https://github.com/xamidjonovk/codify">GitHub ↗</a>
+  </header>
+  <h1>Three ways to book the last seat.</h1>
+  <p>Try the same brief as a first-time visitor, a regular, or someone with a free hour.</p>
+  <div class="grid">
+    <article style="--paper:#ffb29a">
+      <h2><span class="letter">A</span>Guided steps</h2>
+      <div class="app" id="guide"></div>
+      <p class="description">A review step helps new visitors catch mistakes before booking.</p>
+    </article>
+    <article style="--paper:#ffe186">
+      <h2><span class="letter">B</span>Quick comparison</h2>
+      <div class="app" id="compare"></div>
+      <p class="description">Regulars can compare classes and book in one tap.</p>
+    </article>
+    <article style="--paper:#9ddfce">
+      <h2><span class="letter">C</span>Day planner</h2>
+      <div class="app" id="schedule"></div>
+      <p class="description">Start with a free time slot and see which class fits.</p>
+    </article>
+  </div>
+  <nav>
+    <p>Interactive mockups with independent sample data. No real reservations.</p>
+    <button class="reset" onclick="resetAll()">Reset all</button>
+  </nav>
+  <footer><strong>Which flow would you build?</strong><a href="https://github.com/xamidjonovk/codify#quick-start">Try Codify with your brief ↗</a></footer>
+</main>
+<script>
+  const classes = [
+    {time: '09:00', name: 'Mat Pilates'},
+    {time: '11:30', name: 'Slow Flow'},
+    {time: '16:00', name: 'Barre'}
+  ]
+
+  function render(panel, selected = 0, step = 'start', focus = false) {
+    const item = classes[selected]
+    const button = (text, action) => '<button class="primary" data-step="' + action + '">' + text + '</button>'
+    const rows = classes.map(({name, time}, index) => {
+      const state = 'data-index="' + index + '" aria-pressed="' + (index === selected) + '"'
+      if (panel.id === 'guide') {
+        return '<button class="choice" ' + state + '>' + time + '<span>' + name + '</span></button>'
+      }
+      if (panel.id === 'compare') {
+        return '<div class="row"><strong>' + name + '<small>' + time + ' · 1 left</small></strong>' +
+          '<button data-index="' + index + '" data-step="done" aria-label="Book ' + name + '">Book</button></div>'
+      }
+      return '<div class="slot"><time>' + time + '</time><button ' + state + ' aria-label="' + time + ' ' + name + '">' + name + '</button></div>'
+    }).join('')
+
+    let view
+    if (step === 'done' || step === 'review') {
+      const done = step === 'done'
+      view = (done ? '<span class="done">✓</span>' : '<div class="eyebrow">STEP 2 OF 2</div>') +
+        '<h3>' + (done ? 'Seat booked' : 'Review your class') + '</h3><strong>' + item.name +
+        '</strong><p>Today at ' + item.time + ' · 45 min</p>' +
+        (done ? button('Start over', 'start') : button('Confirm booking', 'done') + '<button data-step="start">Back</button>')
+    } else if (panel.id === 'guide') {
+      view = '<div class="eyebrow">STEP 1 OF 2</div><h3>Choose a class</h3>' + rows + button('Review booking →', 'review')
+    } else if (panel.id === 'compare') {
+      view = '<div class="eyebrow">TODAY · 3 CLASSES</div><h3>Last seats</h3>' + rows
+    } else {
+      view = '<div class="eyebrow">TODAY · 45 MIN EACH</div><h3>Find a time</h3>' + rows + button('Book ' + item.time, 'done')
+    }
+
+    panel.innerHTML = view
+    const heading = panel.querySelector('h3')
+    heading.tabIndex = -1
+    if (focus) heading.focus({preventScroll: true})
+    panel.onclick = event => {
+      const target = event.target.closest('button')
+      if (!target) return
+      const {index, step} = target.dataset
+      render(panel, Number(index ?? selected), step, Boolean(step))
+      if (!step) panel.querySelector('[aria-pressed=true]').focus({preventScroll: true})
+    }
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.app').forEach(panel => render(panel))
+  }
+  resetAll()
+</script>
+</body>
+</html>

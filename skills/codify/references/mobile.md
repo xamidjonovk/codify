@@ -20,3 +20,15 @@ for the installed SDK.
 Profile cold start, JS and UI frame drops, memory and battery in a release build.
 Measure long sessions, renders, virtualized lists and audio transfers across
 native boundaries. Follow the [React Native performance guide](https://reactnative.dev/docs/performance).
+
+## Lifecycle and updates
+
+Preserve unsent work across process termination. Associate offline writes with
+the originating account and an operation ID. Recheck identity and authorization
+before replaying on reconnect. Verify that account switches clear cached private
+content, notifications and pending work according to policy. Test revoked
+permissions, app upgrades and OS interruption on both supported platforms.
+
+Stage releases against compatible [Expo runtime versions](https://docs.expo.dev/eas-update/runtime-versions/).
+Compare crash-free sessions, startup time, frame stalls, memory and battery to
+a prior release on named devices. Keep a compatible fallback build available.

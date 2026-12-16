@@ -32,3 +32,34 @@ Track input, cached input, output, retries, time and billed cost for each run.
 Separate coding costs from the application's AI bill. Divide all attempt costs
 by accepted tasks. If none pass, report failure. Reject a cheaper configuration
 when quality or correctness regresses.
+
+## Reduce work on each turn
+
+Keep the stable goal, current acceptance case and unresolved failure in view.
+Start with file names and symbol references. Read a small range around the matching
+callers. Reopen a file only when the diff or new evidence warrants it. Batch independent
+reads. Prefer a patch to regenerating a file and a test name to a repeated test log.
+Keep generated output, lockfiles, private traces and large snapshots out of prompts
+unless a specific value is needed. Use local deterministic tools for comparisons.
+
+When a task grows, checkpoint at a tested boundary. Example: “C with review
+approved. Booking conflict handled in reservations. Concurrent test passes.
+Next: check stale mobile client.” Carry outstanding constraints across summaries.
+
+## Compare two runs
+
+When matching agent telemetry exists, use the optional Node.js 20+ script
+`node <skill-dir>/scripts/compare.mjs baseline.json candidate.json`. Each file
+is an array with one row per task. Use the same unique task IDs and include all
+attempts, tool calls and retries in that task's totals.
+
+```json
+[{"id":"booking","input":2300,"cached":400,"output":600,"cost":0.019,"accepted":true}]
+```
+
+Input includes cached tokens. Cost is the actual total charge in the same currency
+for both runs. Acceptance must cover the same functional, security, quality and
+latency criteria. Set it from test evidence. Use sanitized aggregate numbers only.
+The script reads local files, emits totals and fails on lost passes or zero accepted
+tasks. Compare cost and tokens independently. A paired run describes those tasks
+only. Without telemetry, report the unknown metric and keep the verification steps.

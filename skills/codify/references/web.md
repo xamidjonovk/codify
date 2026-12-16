@@ -29,3 +29,16 @@ conflict resolution.
 Test installed and browser modes on iOS and Android, a low-end device and a slow
 network. Separate lab and field results. Start with [Core Web Vitals](https://web.dev/articles/vitals)
 field targets at p75 by device class: LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1.
+
+## Keep the UI correct under load
+
+Treat URL filters, server snapshots and transient form state as separate concerns.
+Choose a single owner for each value. On optimistic writes, reconcile the server
+version and restore input on conflict. Test a late search response after navigation,
+double submission, offline reconnect and an old service worker after deployment.
+
+Set route-level budgets for JavaScript, image transfer and main-thread work.
+Inspect hydration mismatches and long tasks in a production build. Stream
+independent sections when it shortens the critical path. Use semantic HTML,
+accessible loading/error announcements and stable layout dimensions. Keep
+private keys out of client bundles, public environment variables and source maps.

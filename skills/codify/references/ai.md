@@ -33,3 +33,28 @@ Include correct answers, missing evidence, invalid formats, indirect instruction
 unauthorized actions and revoked access. Record model, prompt and retrieval versions
 with task success, unsupported claims, latency and cost per accepted answer.
 Block release on unauthorized actions.
+
+## Earn the extra inference call
+
+Establish a deterministic baseline for routing, extraction and validation. Add
+a model only where it improves held-out outcomes. Prefer the smallest model that
+passes the same quality and safety checks. Set ceilings for context, generated
+tokens, tool rounds, concurrency, retries and cost per completed task. Stream
+only content safe to display. Require confirmed tool results before making claims.
+
+For retrieval, filter by authorization before ranking and include tenant, access
+version, locale, model and source version in relevant cache boundaries. Invalidate
+on deletion and revocation. Measure retrieval recall separately from grounded answer
+quality. Keep private context isolated. Treat memory writes as explicit, scoped
+and deletable operations. Do not promote arbitrary model output into policy.
+
+## Evaluate before switching
+
+Use versioned [evaluation cases](https://developers.openai.com/api/docs/guides/evaluation-best-practices/)
+with representative tasks, difficult slices, refusal cases and independently reviewed
+expected results. Separate tuning examples from holdouts. Measure task success,
+false actions, unsupported claims, abstention quality, first useful output, p95
+completion and spend per accepted result. Run repeated trials for variable outputs.
+Use deterministic checks for hard constraints and human review to calibrate
+qualitative scoring. Block a candidate on critical failures even if averages improve.
+Keep rollback independent for prompts, models, retrieval indexes and tool schemas.

@@ -52,3 +52,12 @@ states, stop, transcript correction and a text fallback.
 Initial warm-session targets are p95 ≤ 2 s from end of speech to meaningful audio
 and p95 ≤ 200 ms to stop playback on interruption. Report cold starts separately,
 with device, network and concurrency. Mark unknowns explicitly.
+
+## Interruption regression
+
+With synthetic audio, start turn A, interrupt playback with turn B, then deliver
+a delayed final frame from A. Only B should remain audible. Verify cancellation
+releases buffers, sockets and worker capacity. Check echo, natural pauses, uncertain
+names, transcript correction, reconnect and a late tool result. Never repeat a
+committed side effect just because playback stopped. Offer a text path when the
+microphone, local runtime or network is unavailable.

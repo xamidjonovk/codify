@@ -33,3 +33,17 @@ For each acceptance criterion, supply the observed outcome, reproducible evidenc
 and status (passed, failed, unverified or inapplicable). Include screenshots for UI,
 environment for benchmarks and recovery steps for migrations. Explain unresolved
 impact. Block release on broken critical paths, unauthorized actions or data loss.
+
+## Operational handoff
+
+For a production change, name the release owner, alert destination, first safe
+mitigation, data recovery method and rollback threshold. Validate configuration
+at startup. Build once and promote the same immutable artifact through environments.
+Use least-privilege identities and separate long-lived user data from rebuildable
+state. Exercise restore, graceful shutdown and version skew on isolated infrastructure.
+
+Before sign-off, connect each material claim to a test, trace, measurement or
+documented limitation. State the narrowest workload actually validated. If a
+benchmark, device or service is unavailable, continue independent checks and
+identify the unresolved acceptance case. Keep secrets, customer identifiers and
+raw private logs out of evidence.

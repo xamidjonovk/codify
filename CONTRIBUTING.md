@@ -16,6 +16,7 @@ From the repository root, verify the skill structure and local links.
 
 ```sh
 node scripts/check.mjs
+node --test scripts/compare.test.mjs
 ```
 
 From a disposable project, install your working copy. Replace the path below
@@ -30,6 +31,9 @@ Code or `$codify` in Codex. Run the rows affected by your change.
 
 | Example | Expected behavior |
 | --- | --- |
+| Review a slow API with a known load profile. | Establish a baseline and compare the same workload after the fix. |
+| Improve cost while preserving accepted tasks. | Include retries and flag lost passes. |
+| An assistant proposes someone else's booking. | Deny the action in application code and verify no side effect. |
 | Design a new booking screen. | Render three distinct paths. Wait for selection. |
 | Use option C, plus the review from A. | Build that combination and verify the flow. |
 | Add a read-only availability endpoint. | Define the API contract. Skip UI prototyping. |
@@ -39,7 +43,7 @@ Code or `$codify` in Codex. Run the rows affected by your change.
 | Transcribe Uzbek and read back in English. | Suggest Havas for recognition only. |
 | Build a text-only tutor. | Skip speech models. |
 
-For demo changes, open `docs/index.html` in a browser and try all three
+For demo changes, open `docs/index.html`, follow the prototype link and try all three
 flows at mobile and desktop widths, including Back and Reset. Update the preview
 when the visible design changes.
 

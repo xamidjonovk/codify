@@ -34,3 +34,19 @@ Minimize provider data. Set retention and deletion rules including backups. Keep
 raw audio, prompts, personal content and credentials out of routine telemetry.
 Verify dependencies and artifacts. Run appropriate secret, dependency and image
 checks in CI.
+
+## Verify boundaries before release
+
+Select controls from the actual data flow. Map each sensitive operation to
+a denied case, an expected state after denial and a test at the service boundary.
+Check that a denied or expired operation leaves no persistent side effect. Verify
+that revocation propagates to workers, websocket streams and cached retrieval.
+Bound parsing and generation before costly work begins.
+
+Use separate deploy and runtime identities, secret storage and rotation. Verify
+dependency sources, lockfiles, artifact provenance and least-privilege CI against
+[GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use).
+Keep untrusted change checks isolated from release credentials. Apply appropriate
+[telemetry redaction](https://opentelemetry.io/docs/security/handling-sensitive-data/)
+at collection and check exported samples. Never publish client code, account
+details, private prompts or production records as examples. Use synthetic fixtures.

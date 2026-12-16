@@ -1,5 +1,7 @@
 interface:
   display_name: "Codify"
-  short_description: "Compare three UI directions and build the approved flow"
-  brand_color: "#2454E6"
-  default_prompt: "Use $codify to turn my brief into a tested feature. For a new UI, show three prototypes and wait for my choice."
+  short_description: "Engineer secure, fast AI products with lean context"
+  icon_small: "./assets/codify-mark.png"
+  icon_large: "./assets/codify-mark.png"
+  brand_color: "#355CFF"
+  default_prompt: "Use $codify to build and verify my product. Define acceptance checks, protect data, and measure performance and AI cost."

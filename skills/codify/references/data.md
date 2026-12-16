@@ -41,3 +41,21 @@ Expand compatibly, backfill in resumable batches, verify, switch reads, then ret
 old columns after old clients stop using them. Restore backups and test
 [point-in-time recovery](https://www.postgresql.org/docs/current/continuous-archiving.html)
 in isolation. Compare actual data loss and recovery time against RPO and RTO.
+
+## Prove the write path under contention
+
+Use [transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
+that protects the actual business rule. Prefer a single conditional write for a
+single-row limit. For cross-row invariants choose a constraint, consistent locking
+order or serializable transaction with bounded whole-transaction retry. Keep
+irreversible external effects outside the retry loop.
+
+Test two independent connections against the final unit of inventory, then retry
+the winner using its original operation key. Assert the final count, distinct
+committed rows, outbox events and both client-visible responses. Verify tenant
+isolation with a non-owner service role and check pool cleanup on exceptions.
+
+Track table growth, autovacuum, statistics freshness, long-running transactions,
+replication lag and disk headroom. Route read-after-write requests to a source
+that satisfies the required freshness. Estimate lock duration before DDL and stop
+a rollout if migration, replica or write latency exceeds its planned budget.

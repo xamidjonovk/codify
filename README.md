@@ -1,33 +1,49 @@
 # Codify
 
-**A design-first agent skill for Claude Code and OpenAI Codex.** Give your agent a product brief. Compare three working UI directions, pick one, and have the agent build and test the flow you chose.
+[![Codify — secure, fast AI products with measured token costs. Komiljon Khamidjonov, Senior AI and Software Architect.](docs/codify.png)](https://xamidjonovk.github.io/codify/)
 
-[![Codify demo with three booking prototypes: guided steps, quick comparison and day planner](docs/codify.png)](https://xamidjonovk.github.io/codify/)
+**A product engineering skill for Claude Code and OpenAI Codex**, built on the experience of **Komiljon Khamidjonov, Senior AI & Software Architect** at [Codify](https://codify.uz/).
 
-[**Try the interactive demo →**](https://xamidjonovk.github.io/codify/) &nbsp; · &nbsp; [Quick start](#quick-start) &nbsp; · &nbsp; [Examples](#try-it-on-your-project) &nbsp; · &nbsp; [MIT](LICENSE) &nbsp; · &nbsp; [![Installation checks](https://github.com/xamidjonovk/codify/actions/workflows/check.yml/badge.svg)](https://github.com/xamidjonovk/codify/actions/workflows/check.yml)
+Codify helps your agent build secure, high-performance AI products, write maintainable code and keep token costs under control. It connects architecture decisions to working code, acceptance tests, production measurements and recovery plans.
+
+[**Explore Codify**](https://xamidjonovk.github.io/codify/) · [Quick start](#quick-start) · [Compare token costs](#measure-token-cost) · [Interactive UI example](https://xamidjonovk.github.io/codify/booking.html) · [MIT](LICENSE) · [![Checks](https://github.com/xamidjonovk/codify/actions/workflows/check.yml/badge.svg)](https://github.com/xamidjonovk/codify/actions/workflows/check.yml)
+
+## What the agent checks
+
+| Engineering goal | Example of evidence |
+| --- | --- |
+| Clean, maintainable software | A small patch, an explicit domain rule, a regression test and old-client compatibility |
+| Secure data and AI actions | An unauthorized request is denied without changing state, even after a model proposes it |
+| Stable APIs and databases | Concurrent writes preserve invariants. A retry after a lost response returns the original result |
+| High performance | A before-and-after run with the same workload, p95/p99, errors, saturation and cost per success |
+| AI quality | Held-out cases, grounded answers, bounded tool calls and a rollback path |
+| Web and mobile usability | A real task on a small screen, an interrupted session and an accessible recovery path |
+| Efficient coding | Targeted reads, focused patches and spend per accepted task across all attempts |
 
 ## Quick start
 
-From your project directory, install for **both agents** with the [Skills CLI](https://github.com/vercel-labs/skills).
+From your project directory, install for **both agents** using the [Skills CLI](https://github.com/vercel-labs/skills).
 
 ```sh
 npx skills add xamidjonovk/codify --skill codify -a claude-code codex --copy
 ```
 
-Start a new session in that project and try one of these prompts.
+Start a new session in that project. Use the prefix for your client and write your brief in your preferred language.
 
-**Claude Code**
+**Claude Code · Build a product**
 
 ```text
-/codify Design a class booking flow for a small studio. Visitors use phones.
-Show how to book the last seat. Two people must never get the same spot.
+/codify Build a booking platform for independent studios. Add an AI assistant
+that can suggest a class. Require confirmation before it books. Prevent double
+bookings, keep tenant data isolated and measure checkout under peak load.
 ```
 
-**Codex**
+**Codex · Improve an existing service**
 
 ```text
-$codify Design a class booking flow for a small studio. Visitors use phones.
-Show how to book the last seat. Two people must never get the same spot.
+$codify Find why our search API slowed down. Reproduce it on staging,
+check the PostgreSQL plan, make a focused fix and compare p95, errors and
+memory under the same load. Keep existing clients working.
 ```
 
 <details>
@@ -50,49 +66,52 @@ For a manual install, copy the complete [codify folder](skills/codify) including
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/codify/SKILL.md` | `/codify` |
 | [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/codify/SKILL.md` | `$codify` |
 
-If the skill is missing, check the path for a duplicated folder, reopen the project and check the client's skill list. To update, repeat the original installation after reviewing local changes. Installation adds Markdown instructions and Codex display metadata. Optional design tools are evaluated separately when needed.
+If the skill is missing, check the path for a duplicated folder, reopen the project and check the client's skill list. To update, repeat the original installation after reviewing local changes. The package includes instructions, a local logo, Codex display metadata and an optional offline measurement script. It has no startup hook. Image-capable clients can show the Codify mark. Text terminals use CODIFY · codify.uz.
 
 </details>
 
-## What happens after the brief?
+## One brief across the stack
 
-The [demo](https://xamidjonovk.github.io/codify/) illustrates a first response using independent sample data. Try booking **Slow Flow at 11:30** in each version. Which interaction fits your visitors?
+For the studio app, the agent first identifies what must stay true. A single remaining seat can produce at most one confirmed booking. The agent then works through one user journey at a time.
 
-| Direction | Best for | What you give up |
-| --- | --- | --- |
-| **A · Guided steps** | New visitors who want a review step | An extra tap |
-| **B · Quick comparison** | Regulars who know the class name | Less protection from an accidental booking |
-| **C · Day planner** | People fitting a class into a schedule | Less room for class details |
+1. **Choose the interface.** For new UI, compare [three interactive prototypes](https://xamidjonovk.github.io/codify/booking.html) and pick a direction before production work. Existing designs, fixes and API tasks take a direct path.
+2. **Protect the write.** Test two independent requests against the last seat in PostgreSQL. Replay a lost response and verify that the winning booking and notification intent each exist once.
+3. **Limit the assistant.** The model proposes a class. The server checks the signed-in user's authority, consent and availability when the booking is committed.
+4. **Verify the release.** Measure latency and saturation during a burst, check recovery after a worker restart and document the rollback trigger. The demo simulates UI interactions. These backend checks run in the target product.
 
-Codify asks for your choice before starting the production build. You can mix elements.
+## Measure token cost
 
-> Use C with the review step from A. Keep the selected time when I go back. Build it and test two simultaneous requests for the last seat.
+Codify reads guides on demand, looks up symbols before opening large files and keeps short checkpoints for longer tasks. It asks for evidence before claiming savings.
 
-The agent now has specific acceptance checks. One booking should commit, the other should see a conflict, and a retry should return the original booking. The demo itself is a local UI simulation. The concurrency check belongs in your app against the real database.
+| Instruction text in v1.1.0 | Tokens |
+| --- | ---: |
+| Skill entry point | 737 |
+| Example database task with backend, data, security, quality and release guides | 3,460 |
+| Entry point and all 14 guides | 8,638 |
 
-## Try it on your project
+These are static text sizes. To reproduce, normalize Markdown files to LF, encode each file separately with `js-tiktoken@1.0.21` and `o200k_base`, then sum the lengths for the selected files. Actual session costs also include client instructions, code, tool results and model output. Claude uses its own tokenizer.
 
-Use the prefix for your client, then describe the outcome in your language.
+For matching task sets, run the optional offline comparison with Node.js 20+ from this repository. After installation, replace `skills/codify` with `.agents/skills/codify` or `.claude/skills/codify`.
 
-| Brief | First action |
+```sh
+node skills/codify/scripts/compare.mjs baseline.json candidate.json
+```
+
+Use [the same acceptance criteria and task IDs](skills/codify/references/context.md#compare-two-runs). Supply aggregate token counts and actual charges including retries. The tool compares tokens and cost per accepted task, flags any lost pass and rejects incompatible inputs. It reads local JSON files and makes no network calls. Measure your coding agent separately from the AI features running in your product.
+
+## Engineering guides
+
+The [entry point](skills/codify/SKILL.md) selects from 14 guides. Existing projects keep their stack. Greenfield defaults are a FastAPI modular monolith, PostgreSQL and Next.js PWA. Add Expo when native capabilities matter.
+
+| Work | On-demand guides |
 | --- | --- |
-| “Keep this approved layout. Make checkout accessible by keyboard.” | Verify focus and patch the existing interaction. |
-| “Fix duplicate orders when a webhook retries.” | Reproduce the duplicate and test idempotency. |
-| “Measure why search slowed down after this release.” | Establish a baseline with the same data and workload. |
-| “Design a voice assistant for a clinic.” | Clarify the spoken input and output languages before selecting models. |
+| Product and code | [Architecture](skills/codify/references/architecture.md) · [Implementation](skills/codify/references/build.md) · [Clean code and testing](skills/codify/references/quality.md) |
+| Service and storage | [Backend](skills/codify/references/backend.md) · [PostgreSQL](skills/codify/references/data.md) |
+| User experience | [Design](skills/codify/references/design.md) · [Web](skills/codify/references/web.md) · [Mobile](skills/codify/references/mobile.md) |
+| Intelligence | [AI engineering](skills/codify/references/ai.md) · [Speech routing](skills/codify/references/voice.md) · [Context and token budgets](skills/codify/references/context.md) |
+| Production | [Security](skills/codify/references/security.md) · [Performance](skills/codify/references/performance.md) · [Release and recovery](skills/codify/references/release.md) |
 
-For Uzbek conversations, Codify can suggest Havas STT and Gapiring v2 when speech is in scope. Explicit language choices take precedence. Recognition and playback can use different languages.
-
-## What gets loaded?
-
-The [entry point](skills/codify/SKILL.md) routes work to ten short guides. Existing projects keep their stack. New web projects default to FastAPI, PostgreSQL and Next.js PWA.
-
-| Stage | Guides |
-| --- | --- |
-| Scope and design | [Prototypes](skills/codify/references/design.md) · [Context budget](skills/codify/references/context.md) · [Implementation](skills/codify/references/build.md) |
-| Build | [FastAPI & PostgreSQL](skills/codify/references/data.md) · [Next.js](skills/codify/references/web.md) · [Expo](skills/codify/references/mobile.md) |
-| Add intelligence | [AI evaluations](skills/codify/references/ai.md) · [Speech routing](skills/codify/references/voice.md) |
-| Verify | [Security](skills/codify/references/security.md) · [Release evidence](skills/codify/references/release.md) |
+For voice work, Codify honors explicit recognition and synthesis languages independently. In an Uzbek conversation with unspecified voice targets it recommends Havas STT and Gapiring v2 for the requested directions. Otherwise it asks which languages the product must understand and speak.
 
 ## Help improve Codify
 

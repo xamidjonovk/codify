@@ -12,6 +12,14 @@ assert.match(metadata, /^name: codify$/m)
 assert.match(metadata, /^description: .+/m)
 assert.match(read('skills/codify/agents/openai.yaml'), /\$codify\b/)
 
+const icon = 'skills/codify/assets/codify-mark.png'
+assert.deepEqual(readFileSync(join(root, icon)), readFileSync(join(root, 'docs/codify-mark.png')))
+const metadataYaml = read('skills/codify/agents/openai.yaml')
+for (const size of ['small', 'large']) {
+  assert.ok(metadataYaml.includes('icon_' + size + ': "./assets/codify-mark.png"'))
+}
+assert.ok(read('docs/index.html').includes('codify-mark.png'))
+
 const guides = readdirSync(join(root, 'skills/codify/references'))
   .filter(name => name.endsWith('.md'))
 assert.ok(guides.length > 0)
