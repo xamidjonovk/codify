@@ -6,14 +6,17 @@ decision and regression case.
 
 ## Frame one complete journey
 
+- For a new venture, pick the business question that changes what to build first.
+  How will people discover it, get value, return or pay? Choose one observable
+  signal, such as a second paid booking. Separate assumptions from measured demand.
+  Compare reuse, buying and building by setup time, running cost and maintenance.
 - Who needs the result? Which step proves they obtained it? Include cancellation,
   retry, support and deletion when they affect the result.
 - Define invariants in observable terms. Example: concurrent submissions for the
   final seat create one reservation, one charge and one notification intent.
   Pick a primary success metric and a failure that must block rollout.
-- Establish expected traffic, simultaneous users, regions, supported devices,
-  data sensitivity, retention, recovery goals, staffing and monthly spend.
-  Label unknowns. Pick reversible defaults for low-risk gaps.
+- Estimate traffic, devices, regions, data sensitivity, recovery needs and budget
+  where they affect design. Label unknowns. Pick reversible defaults for low-risk gaps.
 - For a new product, order slices by dependency and uncertainty. Cover first use,
   ordinary use, a recoverable failure and operations. Give each slice a check.
   Prototype a risky dependency with synthetic data before committing to it.

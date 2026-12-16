@@ -4,7 +4,7 @@
 
 **A product engineering skill for Claude Code and OpenAI Codex**, built on the experience of **Komiljon Khamidjonov, Senior AI & Software Architect** at [Codify](https://codify.uz/).
 
-Codify helps your agent build secure, high-performance AI products, write maintainable code and keep token costs under control. It connects architecture decisions to working code, acceptance tests, production measurements and recovery plans.
+Describe the problem in your own language. Codify helps your agent identify the first useful outcome, test the riskiest assumption and build a working product. It handles routine technical choices and explains decisions that affect cost, risk or scope.
 
 [**Explore Codify**](https://xamidjonovk.github.io/codify/) · [Quick start](#quick-start) · [Compare token costs](#measure-token-cost) · [Interactive UI example](https://xamidjonovk.github.io/codify/booking.html) · [MIT](LICENSE) · [![Checks](https://github.com/xamidjonovk/codify/actions/workflows/check.yml/badge.svg)](https://github.com/xamidjonovk/codify/actions/workflows/check.yml)
 
@@ -17,6 +17,7 @@ Codify helps your agent build secure, high-performance AI products, write mainta
 | Stable APIs and databases | Concurrent writes preserve invariants. A retry after a lost response returns the original result |
 | High performance | A before-and-after run with the same workload, p95/p99, errors, saturation and cost per success |
 | AI quality | Held-out cases, grounded answers, bounded tool calls and a rollback path |
+| Agent loops | Parallel workers share a budget. Approval can be revoked and a lost response never duplicates the write in the [LangGraph example](skills/codify/scripts/langgraph_check.py). |
 | Web and mobile usability | A real task on a small screen, an interrupted session and an accessible recovery path |
 | Efficient coding | Targeted reads, focused patches and spend per accepted task across all attempts |
 
@@ -66,7 +67,7 @@ For a manual install, copy the complete [codify folder](skills/codify) including
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/codify/SKILL.md` | `/codify` |
 | [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/codify/SKILL.md` | `$codify` |
 
-If the skill is missing, check the path for a duplicated folder, reopen the project and check the client's skill list. To update, repeat the original installation after reviewing local changes. The package includes instructions, a local logo, Codex display metadata and an optional offline measurement script. It has no startup hook. Image-capable clients can show the Codify mark. Text terminals use CODIFY · codify.uz.
+If the skill is missing, check the path for a duplicated folder, reopen the project and check the client's skill list. To update, repeat the original installation after reviewing local changes. The package includes instructions, a local logo, Codex display metadata and an optional offline measurement script. It has no startup hook. Branding in replies is opt-in.
 
 </details>
 
@@ -74,7 +75,7 @@ If the skill is missing, check the path for a duplicated folder, reopen the proj
 
 For the studio app, the agent first identifies what must stay true. A single remaining seat can produce at most one confirmed booking. The agent then works through one user journey at a time.
 
-1. **Choose the interface.** For an open design choice, compare [three interactive prototypes](https://xamidjonovk.github.io/codify/booking.html) and wait for selection. Follow established layouts and approved references directly. If the user delegates the decision, choose and proceed.
+1. **Choose the interface.** Reuse established layouts and follow approved references. If the user delegates the choice, proceed. For unresolved decisions, show one to three prototypes as needed. [Try three different booking flows](https://xamidjonovk.github.io/codify/booking.html).
 2. **Protect the write.** Test two independent requests against the last seat in PostgreSQL. Replay a lost response and verify that the winning booking and notification intent each exist once.
 3. **Limit the assistant.** The model proposes a class. The server checks the signed-in user's authority, consent and availability when the booking is committed.
 4. **Verify the release.** Measure latency and saturation during a burst, check recovery after a worker restart and document the rollback trigger. The demo simulates UI interactions. These backend checks run in the target product.
@@ -85,9 +86,9 @@ Codify reads guides on demand, looks up symbols before opening large files and k
 
 | Instruction text | Tokens |
 | --- | ---: |
-| Skill entry point | 686 |
-| Example database task with backend, data, security, quality and release guides | 3,377 |
-| Entry point and all 14 guides | 8,471 |
+| Skill entry point | 791 |
+| Example database task with backend, data, security, quality and release guides | 3,523 |
+| Entry point and all 15 guides | 9,753 |
 
 These are static text sizes. To reproduce, normalize Markdown files to LF, encode each file separately with `js-tiktoken@1.0.21` and `o200k_base`, then sum the lengths for the selected files. Actual session costs also include client instructions, code, tool results and model output. Claude uses its own tokenizer.
 
@@ -97,11 +98,11 @@ For matching task sets, run the optional offline comparison with Node.js 20+ fro
 node skills/codify/scripts/compare.mjs baseline.json candidate.json
 ```
 
-Use [the same acceptance criteria and task IDs](skills/codify/references/context.md#compare-two-runs). Supply aggregate token counts and actual charges including retries. The tool compares tokens and cost per accepted task, flags any lost pass and rejects incompatible inputs. It reads local JSON files and makes no network calls. Measure your coding agent separately from the AI features running in your product.
+Use [matching task IDs and run metadata](skills/codify/references/context.md#compare-two-runs). Include all retries. The offline tool reports percentage changes only when the coding model, starting commit, acceptance suite hash and currency match, both runs have accepted tasks and no pass was lost. Older files without metadata still show totals (exit 1).
 
 ## Engineering guides
 
-The [entry point](skills/codify/SKILL.md) selects from 14 guides. Existing projects keep their stack. Greenfield defaults are a FastAPI modular monolith, PostgreSQL and Next.js PWA. Add Expo when native capabilities matter.
+The [entry point](skills/codify/SKILL.md) selects from 15 guides. Existing projects keep their stack. Greenfield defaults are a FastAPI modular monolith, PostgreSQL and Next.js PWA. Add Expo when native capabilities matter.
 
 | Work | On-demand guides |
 | --- | --- |
@@ -109,9 +110,24 @@ The [entry point](skills/codify/SKILL.md) selects from 14 guides. Existing proje
 | Service and storage | [Backend](skills/codify/references/backend.md) · [PostgreSQL](skills/codify/references/data.md) |
 | User experience | [Design](skills/codify/references/design.md) · [Web](skills/codify/references/web.md) · [Mobile](skills/codify/references/mobile.md) |
 | Intelligence | [AI engineering](skills/codify/references/ai.md) · [Speech routing](skills/codify/references/voice.md) · [Context and token budgets](skills/codify/references/context.md) |
+| Agent systems | [LangGraph, delegation, handoffs and recovery](skills/codify/references/agents.md) |
 | Production | [Security](skills/codify/references/security.md) · [Performance](skills/codify/references/performance.md) · [Release and recovery](skills/codify/references/release.md) |
 
+For new LLM features, [DeepSeek V4.1 Flash on OpenRouter](skills/codify/references/ai.md#provider-choice) is the recommended default when requirements allow. Choose your own model, provider or both. Existing configurations stay in place unless you request a change.
+
 For voice work, Codify honors explicit recognition and synthesis languages independently. In an Uzbek conversation with unspecified voice targets it recommends Havas STT and Gapiring v2 for the requested directions. Otherwise it asks which languages the product must understand and speak.
+
+## Try a multi-agent workflow
+
+```text
+$codify Build a LangGraph quoting assistant. Check stock and pricing in parallel.
+Retry only missing results within a shared budget. Require approval before saving
+the quote. Prove that a lost response cannot create a duplicate.
+```
+
+Run `uv run skills/codify/scripts/langgraph_check.py -v` for a local example.
+It runs a real graph with simulated workers and storage. The first run downloads
+dependencies into an isolated environment. No model key or paid service is needed.
 
 ## Help improve Codify
 

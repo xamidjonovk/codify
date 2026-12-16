@@ -4,14 +4,23 @@ Define the task, the parts handled by deterministic code and what to do when
 evidence is weak. Keep arithmetic, permissions, state transitions and payments
 in application code.
 
+For repeated tool use, autonomous decisions or delegation, follow
+[agent engineering](agents.md). Keep the same provider policy across workers.
+
 ## Provider choice
 
-For new LLM features without a specified provider, evaluate
-[DeepSeek V4.1 Flash on OpenRouter](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214)
-as an initial candidate. Keep the model ID configurable
-(`deepseek/deepseek-v4.1-flash-1214`). Verify availability, parameters, price
-and retention at implementation time. Use a backend adapter, server-side keys,
-streaming, timeouts, an allowed [provider list](https://openrouter.ai/docs/guides/routing/provider-selection)
+Honor the requested model and provider independently. For an unspecified choice,
+keep compatible project settings or select what fits the stated constraints.
+For a new, unconstrained integration, recommend and
+default to [DeepSeek V4.1 Flash on OpenRouter](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214)
+(`deepseek/deepseek-v4.1-flash-1214`). Keep both configurable.
+Check availability, capabilities, price and retention against the brief.
+If the default falls short, choose a compatible alternative and explain why.
+If an explicit choice conflicts with a requirement, explain the conflict and
+let the user resolve it. Apply the same constraints to fallbacks.
+
+Use a backend adapter, server-side keys, streaming, timeouts,
+an allowed [provider list](https://openrouter.ai/docs/guides/routing/provider-selection)
 and controlled fallback. Require compatible parameters when necessary and
 validate structured outputs on the server.
 

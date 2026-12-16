@@ -54,12 +54,16 @@ is an array with one row per task. Use the same unique task IDs and include all
 attempts, tool calls and retries in that task's totals.
 
 ```json
-[{"id":"booking","input":2300,"cached":400,"output":600,"cost":0.019,"accepted":true}]
+[{"id":"booking","model":"agent-v1","commit":"abc123","acceptanceSuiteHash":"def456","currency":"USD",
+  "input":2300,"cached":400,"output":600,"cost":0.019,"accepted":true}]
 ```
 
-Input includes cached tokens. Cost is the actual total charge in the same currency
-for both runs. Acceptance must cover the same functional, security, quality and
-latency criteria. Set it from test evidence. Use sanitized aggregate numbers only.
-The script reads local files, emits totals and fails on lost passes or zero accepted
-tasks. Compare cost and tokens independently. A paired run describes those tasks
-only. Without telemetry, report the unknown metric and keep the verification steps.
+Use the coding model version, starting commit, digest of the acceptance tests
+and criteria, and one billing currency. Replace example values with actual
+metadata. Input includes cached tokens. Use actual charges including retries.
+Set acceptance from test evidence. Keep task data private.
+
+The script compares supplied metadata per task. Missing or unequal fields,
+lost passes or zero accepted tasks yield totals without percentages (exit 1).
+Invalid inputs, including mixed currencies in a run, exit 2. Never invent
+missing values. Results apply only to the measured tasks.
