@@ -1,0 +1,11 @@
+# Sinov, yuklama va topshirish
+
+**Tekshiruv tanlovi.** O‘zgarish doirasida formatter, lint, typecheck, test va production build’ni ishga tushir. Unit, real PostgreSQL integration, API contract va web E2E testlarida asosiy biznes oqimlarini tekshir. Cross-tenant so‘rovlar, takroriy operatsiyalar, noto‘g‘ri AI tool argumentlari va ruxsatsiz harakatlar bloklanishi uchun regression test qo‘sh. CI’da tegishli tekshiruvlar o‘tsin. Tashqi integratsiya sinovida mock va haqiqiy test muhiti natijalarini ajrat.
+
+**Yuklama sharti.** Sinovdan oldin qurilma, server, ma’lumot hajmi, oqimlar ulushi, RPS, faol sessiyalar, davomiylik, p95/p99 va xato ulushi maqsadini belgila. Trafik noma’lum bo‘lsa taxminni yozib, yuklamani bosqichma-bosqich oshir. [k6 thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/) yoki mavjud vosita bilan qabul chegaralarini avtomatlashtir. Tashqi pulli API’ni yuklama testida limitli simulyatsiya qil.
+
+**Sig‘im va barqarorlik.** Peak, spike va soak testlarini productionga o‘xshash muhitda bajar. p50/p95/p99, throughput, error rate, DB pool bandligi, event-loop lag, queue vaqti, CPU/RAM hamda sessiya xarajatini hisobot qil. DB sekinlashishi, LLM ishlamay qolishi, TTS queue to‘lishi va klient uzilishini sinab, tiklanish hamda resurslar bo‘shatilishini tekshir. Navbat to‘lsa boshqariladigan rad javobi, vaqtinchalik xatoda cheklangan backoff va jitter qo‘lla. Eng yuqori barqaror yuk, birinchi buzilgan mezon va bitta muvaffaqiyatli operatsiya narxini ko‘rsat.
+
+**Chiqarish.** OpenTelemetry bilan API, DB, worker va AI vaqtlarini bog‘la. Readiness, health check, resurs limiti, signal va rollback shartini tekshir. Yangi sxema va eski servis mosligini sinab ko‘r. Tasdiqlangan chiqarishda avval kichik trafikda kuzat. Xato oshsa qaytish rejasini bajar. Ishlab turgan muhitga o‘zgartirish vakolatini alohida tekshir.
+
+**Yakuniy hisobot.** Har qabul mezoniga natija, dalil va qayta tekshirish buyrug‘ini bog‘la. Holatlar “o‘tdi”, “yiqildi”, “tekshirilmagan” yoki “tatbiq etilmaydi” bo‘lsin. UI uchun tasvir, yuklama uchun muhit va o‘lchov, migratsiya uchun tiklash qadami ber. Qolgan muammo, oqibat va keyingi zarur qadamni ayt. Kritik oqim singan, ruxsatsiz amal mumkin yoki ma’lumot yo‘qolishi kuzatilgan bo‘lsa release’ni to‘xtat.

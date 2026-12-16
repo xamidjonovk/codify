@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codify"
+  short_description: "Dizayn tanlovidan sinovdan o‘tgan mahsulotgacha"
+  default_prompt: "$codify Loyiha brifimdan boshlab, yangi interfeys uchun avval uchta prototip ko‘rsat va tanlovimni kut."

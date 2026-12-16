@@ -1,0 +1,7 @@
+# Expo va React Native
+
+**Qachon qo‘shiladi.** App Store tarqatilishi, native audio, Bluetooth yoki boshqa platforma imkoniyati mahsulotga zarur bo‘lsa Expo + React Native qo‘sh. Web va mobil o‘rtasida API kontraktlari, dizayn tokenlari va sof TypeScript utilitalarini ulash. Har platformada navigatsiya va audio UI’ni o‘ziga mos qur. Native ekranlar uchun [expo-native-ui](https://github.com/expo/skills/tree/main/plugins/expo/skills/expo-native-ui) qo‘llanmasini tekshir.
+
+**Qurilma.** Mikrofon ruxsati, audio uzilishi, headset almashishi va ilova fon rejimidan qaytishini fizik qurilmada sinab ko‘r. Havas STT’ning brauzer pipeline’i uchun native PCM va runtime integratsiyasini [development build](https://docs.expo.dev/develop/development-builds/introduction/)’da alohida isbotla. Moslik tasdiqlanguncha ovoz uchun sinovdan o‘tgan PWA yo‘lini taklif qil. Audio serverga uzatiladigan rejim uchun foydalanuvchi roziligi va retention siyosatini qo‘lla.
+
+**Release.** Native performance’ni release build’da tekshir. Cold start, JS/UI frame drop, RAM va uzoq ovoz sessiyasidagi batareya sarfini o‘lcha. Katta ro‘yxatlarni virtualizatsiya qil, qayta render va audio frame’larning JS/native orasidagi uzatilishini profilla. Sessiya credential’larini platformaning secure storage’ida saqla. [React Native performance](https://reactnative.dev/docs/performance) tavsiyalari bilan sovuq start va uzun sessiyani solishtir. Offline sinxronlash, token muddati, deep link va ilova qayta ochilishini sinab ko‘r. OTA ishlatilsa, mos native runtime va oldingi versiyaga qaytishni tekshir.
