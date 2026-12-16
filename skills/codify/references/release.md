@@ -22,28 +22,23 @@ Report the highest stable load observed and the first failed threshold.
 
 ## Rollout
 
+Before promoting a prototype, verify production auth, durable storage, concurrent
+sessions and restart recovery. Compare saved settings with live provider state.
+Correct stale setup and recovery instructions.
+
 Trace API, database, worker and model time without private payloads. Check health,
-readiness, resource limits, rollback triggers and old client compatibility. Verify
-authorization before rollout. For an approved staged rollout, start small, observe
-and follow the rollback plan on regression.
+readiness, resource limits and old clients. Verify rollout authority. Stage
+approved changes gradually and roll back on agreed triggers.
 
 ## Handoff
 
-For each acceptance criterion, supply the observed outcome, reproducible evidence
-and status (passed, failed, unverified or inapplicable). Include screenshots for UI,
-environment for benchmarks and recovery steps for migrations. Explain unresolved
-impact. Block release on broken critical paths, unauthorized actions or data loss.
+Mark each criterion passed, failed, unverified or inapplicable. Attach reproducible
+evidence, UI screenshots, benchmark conditions and migration recovery steps as
+applicable. Report only tested workloads. If blocked, finish independent checks
+and explain the gap. Exclude secrets, identifiers and private logs. Block release
+on broken critical paths, unauthorized actions or data loss.
 
-## Operational handoff
-
-For a production change, name the release owner, alert destination, first safe
-mitigation, data recovery method and rollback threshold. Validate configuration
-at startup. Build once and promote the same immutable artifact through environments.
-Use least-privilege identities and separate long-lived user data from rebuildable
-state. Exercise restore, graceful shutdown and version skew on isolated infrastructure.
-
-Before sign-off, connect each material claim to a test, trace, measurement or
-documented limitation. State the narrowest workload actually validated. If a
-benchmark, device or service is unavailable, continue independent checks and
-identify the unresolved acceptance case. Keep secrets, customer identifiers and
-raw private logs out of evidence.
+For production, name the owner, alert destination, first mitigation, restore
+method and rollback threshold. Validate startup configuration. Promote one
+immutable build. Use least privilege and isolate persistent data. Test restore,
+graceful shutdown and version skew in isolation.

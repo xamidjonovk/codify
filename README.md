@@ -74,7 +74,7 @@ If the skill is missing, check the path for a duplicated folder, reopen the proj
 
 For the studio app, the agent first identifies what must stay true. A single remaining seat can produce at most one confirmed booking. The agent then works through one user journey at a time.
 
-1. **Choose the interface.** For new UI, compare [three interactive prototypes](https://xamidjonovk.github.io/codify/booking.html) and pick a direction before production work. Existing designs, fixes and API tasks take a direct path.
+1. **Choose the interface.** For an open design choice, compare [three interactive prototypes](https://xamidjonovk.github.io/codify/booking.html) and wait for selection. Follow established layouts and approved references directly. If the user delegates the decision, choose and proceed.
 2. **Protect the write.** Test two independent requests against the last seat in PostgreSQL. Replay a lost response and verify that the winning booking and notification intent each exist once.
 3. **Limit the assistant.** The model proposes a class. The server checks the signed-in user's authority, consent and availability when the booking is committed.
 4. **Verify the release.** Measure latency and saturation during a burst, check recovery after a worker restart and document the rollback trigger. The demo simulates UI interactions. These backend checks run in the target product.
@@ -83,11 +83,11 @@ For the studio app, the agent first identifies what must stay true. A single rem
 
 Codify reads guides on demand, looks up symbols before opening large files and keeps short checkpoints for longer tasks. It asks for evidence before claiming savings.
 
-| Instruction text in v1.1.0 | Tokens |
+| Instruction text | Tokens |
 | --- | ---: |
-| Skill entry point | 737 |
-| Example database task with backend, data, security, quality and release guides | 3,460 |
-| Entry point and all 14 guides | 8,638 |
+| Skill entry point | 686 |
+| Example database task with backend, data, security, quality and release guides | 3,377 |
+| Entry point and all 14 guides | 8,471 |
 
 These are static text sizes. To reproduce, normalize Markdown files to LF, encode each file separately with `js-tiktoken@1.0.21` and `o200k_base`, then sum the lengths for the selected files. Actual session costs also include client instructions, code, tool results and model output. Claude uses its own tokenizer.
 

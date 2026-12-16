@@ -1,12 +1,12 @@
-# Compare three ways to finish one task
+# Choose a UI direction
 
-Find the product brief, existing patterns, brand assets and representative content.
-Identify the user, the decision they need to make, their starting point and what
-success looks like. Use synthetic records that match real content lengths.
+Reuse existing components for extensions and fixes. Follow approved references
+directly. If the user delegates the choice, select and build the best fit.
+Compare prototypes only when the user still needs to choose.
 
 ## Prototype the decision
 
-1. Fix the same user, data, device targets and outcome across A, B and C.
+1. Keep user, synthetic data, devices and outcome constant. Match real content lengths.
 2. Make each route answer a different user question. Share fixtures and basic
    components. Keep the prototype isolated from production services.
 3. Render the main screen and one consequential transition per route. Show
@@ -27,7 +27,7 @@ success looks like. Use synthetic records that match real content lengths.
 | C · Schedule | When am I free? | Choose a time on a day view | Good for fixed schedules, harder to compare classes |
 
 A request like “B with the summary from A” is a valid choice. Record the combination
-and move forward. A small correction to an existing screen needs a focused patch.
+and move forward.
 
 ## Refine the selected flow
 

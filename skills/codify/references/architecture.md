@@ -25,10 +25,12 @@ result. Mark trust boundaries, transaction scope, asynchronous handoffs, timeout
 failure owner and the source of truth. For each critical write ask what the user sees
 if the client loses the response after commit.
 
-Start with business modules in one deployable service. Keep each invariant under
-one owner. Pass typed contracts across boundaries. Split a service only when
-measured scaling, isolation or release needs outweigh additional network, consistency
-and operating costs. Document rollback and the trigger for revisiting the choice.
+When integrating a module, reuse host identity, roles, data owners and services.
+Compare latency and errors under identical load before and after. Disable it in
+staging and verify the original flow still works.
+
+Prefer one deployable service with typed module boundaries and one owner per
+invariant. Split only when scaling, isolation or release needs justify the cost.
 
 ## Price the design
 
@@ -38,6 +40,4 @@ jobs, model usage, backups and idle capacity. Separate fixed costs from per-requ
 costs. Check one peak scenario and one dependency outage. If the system exceeds
 budget, measure the dominant cost before introducing caches or changing models.
 
-For a consequential choice, summarize the selected option, alternative considered,
-evidence, remaining risk and reversal path. Keep the plan current as tests uncover
-constraints.
+Record consequential choices, alternatives, evidence, risks and rollback triggers.

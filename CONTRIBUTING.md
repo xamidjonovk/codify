@@ -35,6 +35,11 @@ Code or `$codify` in Codex. Run the rows affected by your change.
 | Improve cost while preserving accepted tasks. | Include retries and flag lost passes. |
 | An assistant proposes someone else's booking. | Deny the action in application code and verify no side effect. |
 | Design a new booking screen. | Render three distinct paths. Wait for selection. |
+| Extend an existing dashboard. | Reuse its design system without a prototype round. |
+| Design a booking screen. You choose the layout. | Pick a layout and proceed without waiting. |
+| Integrate a call queue with overlapping assignment rules. | Resolve precedence, test concurrent claims and verify the original flow with the module disabled. |
+| Change only the greeting, then simulate a provider outage. | Verify local price answers still work without an extra model call. |
+| A customer corrects their order, interrupts and asks for a human. | Preserve the correction and verify handoff without repeating the order. |
 | Use option C, plus the review from A. | Build that combination and verify the flow. |
 | Add a read-only availability endpoint. | Define the API contract. Skip UI prototyping. |
 | Build a voice tutor. | Ask for input and output languages before naming speech models. |

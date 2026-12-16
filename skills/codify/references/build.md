@@ -10,9 +10,9 @@ For substantial changes, borrow the specification, planning and task breakdown
 from [Spec Kit](https://github.com/github/spec-kit). Write a precondition, action,
 expected result and failure case per independent outcome.
 
-> One seat remains. Two operators submit different bookings concurrently.
-> Exactly one booking commits. The other sees a conflict and the updated count.
-> Retrying the successful request returns its original result.
+For overlapping rules, map conditions to outcomes in priority order. Confirm
+ambiguous precedence before coding. Test overlaps, no match and fallback.
+For competing claims, prove exactly one winner and safe replay.
 
 ## Implement and verify
 

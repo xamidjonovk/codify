@@ -24,6 +24,7 @@
 | UI | User task from normal entry point, keyboard, mobile and failed save |
 | External side effect | Timeout after commit, duplicate delivery and recovery |
 | Model or prompt | Held-out task cases and explicit policy checks |
+| Settings | Test default and custom settings with and without the provider. Check correctness, latency, cost and unexpected calls |
 | Hot path | Same workload before and after, including tail latency and errors |
 
 Use deterministic clocks, controlled randomness and synthetic fixtures. Mock only
