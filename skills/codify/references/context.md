@@ -1,13 +1,34 @@
-# Agent konteksti va token budjeti
+# Keep the working set small
 
-**Doimiy qoidalar.** Mavjud [AGENTS.md](https://developers.openai.com/codex/guides/agents-md/) yoki muhitdagi teng faylda faqat repoga xos buyruqlar, yashirin bog‘liqliklar va buzilmas shartlarni saqla. Bir xil ko‘rsatmani bir necha konfiguratsiyaga nusxalama. [Agent Skills](https://agentskills.io/specification) usulida vazifa boshlanganda mos bo‘limni och.
+## Find the minimum useful context
 
-**Qidiruv.** Avval o‘zgargan fayllar, kirish nuqtasi, tegishli funksiya, chaqiruvchi va testni top. rg yoki til serveri bilan aniq diapazonni o‘qi. Katta log va generatsiya qilingan fayllarni kontekstga to‘liq kiritma. Mavjud generator orqali API tiplarini yangila. Kutubxona bo‘yicha faqat o‘rnatilgan versiyaga mos manbani tekshir. Zarur bo‘lsa [Context7](https://github.com/upstash/context7) orqali ochiq API nomi va qisqa savol yubor.
+- Start with the request, local instructions, changed paths and nearest test.
+  Follow symbols to the caller, boundary and implementation. Expand only when
+  evidence crosses that boundary. Use a language server or targeted search.
+- Keep [AGENTS.md](https://developers.openai.com/codex/guides/agents-md/) and
+  CLAUDE.md focused on project-specific commands and hidden constraints. Use
+  a single canonical source where supported. Avoid copying this skill into either.
+- Use generators for types and clients. Check the installed library version
+  before looking up APIs. Send only public, focused queries to a documentation
+  tool such as [Context7](https://github.com/upstash/context7).
+- For verbose tools, use native summaries or an existing [RTK](https://github.com/rtk-ai/rtk)
+  installation. Preserve status codes, the failing test and first causal error.
+  Read original output when a summary loses detail. Keep global hooks opt-in.
 
-**Natijani qisqartirish.** Takroriy CLI chiqishi katta bo‘lsa [RTK](https://github.com/rtk-ai/rtk) yoki vositaning qisqa rejimini sinab ko‘r. Exit code, yiqilgan test nomi va birinchi sababni saqla. Natija tushunarsiz yoki muhim bo‘lsa asl logni tekshir. Global hook o‘rnatishni odatiy qadamga aylantirma.
+## Control cost without losing evidence
 
-**Model tanlovi.** Qidiruv va formatlashni avval lokal vositalar bajarsin. Model tanlash imkoniyati bo‘lsa, oddiy tasnif va ajratish uchun arzonroq sinovdan o‘tgan modelni, murakkab qaror va sabab tahlili uchun kuchli modelni ishlat. Bir xil ishni bir nechta agentga takrorlatma. [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching/) mavjud bo‘lsa, barqaror qismni boshida, o‘zgaruvchi vazifani oxirida saqla. Cache samaradorligini telemetriyadan ol.
+Use deterministic tools for search, formatting and extraction. When model
+selection is available, use a measured lower-cost model for routine work and
+reserve deeper reasoning for ambiguous decisions and failures. Avoid duplicate
+investigations. If the provider supports [prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching/),
+place stable instructions first. Measure cache hits from telemetry.
 
-**Uzoq ish.** [Kontekstni boshqarish](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) uchun bosqich oxirida qisqa qayd qoldir. Unda tasdiqlangan qaror, o‘zgargan yo‘llar, oxirgi test, ochiq muammo va keyingi qadam bo‘lsin. Davom etishda qaydni joriy diff bilan solishtir.
+At a session boundary, retain the decision, modified paths, test results, first
+unresolved failure and next action. Reconcile that note with the diff on resume.
+Use [progressive disclosure](https://agentskills.io/specification) for optional modules.
 
-**Tejamkorlikni tekshir.** Bir xil boshlang‘ich commit, model, testlar va o‘xshash vazifalarda oddiy hamda ixcham rejimni solishtir. Agentning input, cached input, output, qayta urinishlar, vaqt va to‘lovini mahsulot AI xarajatidan alohida hisobla. O‘tgan vazifa narxi = barcha urinishlar xarajati / qabul qilingan vazifalar soni. Hech biri o‘tmasa natija muvaffaqiyatsiz. Sifat pasaysa tejash usulini qayta ko‘r.
+Compare equivalent tasks from the same starting commit, model and acceptance suite.
+Track input, cached input, output, retries, time and billed cost for each run.
+Separate coding costs from the application's AI bill. Divide all attempt costs
+by accepted tasks. If none pass, report failure. Reject a cheaper configuration
+when quality or correctness regresses.

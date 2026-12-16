@@ -1,0 +1,47 @@
+# Contributing to Codify
+
+Start with one short brief that demonstrates a gap. Explain what the agent should
+do next and what you actually observed. Use fictional data and remove secrets.
+
+## Change the smallest relevant guide
+
+Keep routing decisions in [SKILL.md](skills/codify/SKILL.md) and domain detail
+in the appropriate reference. Use English for instructions and preserve the
+user's language in responses. Keep optional integrations optional. Give a source
+for version-specific behavior and measure any performance claim.
+
+## Verify both clients
+
+From the repository root, verify the skill structure and local links.
+
+```sh
+node scripts/check.mjs
+```
+
+From a disposable project, install your working copy. Replace the path below
+with the absolute path to your checkout.
+
+```sh
+npx skills add /path/to/codify --skill codify -a claude-code codex --copy
+```
+
+Start fresh sessions in that project. Prefix the brief with `/codify` in Claude
+Code or `$codify` in Codex. Run the rows affected by your change.
+
+| Example | Expected behavior |
+| --- | --- |
+| Design a new booking screen. | Render three distinct paths. Wait for selection. |
+| Use option C, plus the review from A. | Build that combination and verify the flow. |
+| Add a read-only availability endpoint. | Define the API contract. Skip UI prototyping. |
+| Build a voice tutor. | Ask for input and output languages before naming speech models. |
+| Ovozli yordamchi yarat. | Respond in Uzbek and recommend Havas STT and Gapiring v2 TTS. |
+| Fransuz tilida gapiradigan yordamchi yarat. | Honor French output. Clarify any missing input language. |
+| Transcribe Uzbek and read back in English. | Suggest Havas for recognition only. |
+| Build a text-only tutor. | Skip speech models. |
+
+For demo changes, open `docs/index.html` in a browser and try all three
+flows at mobile and desktop widths, including Back and Reset. Update the preview
+when the visible design changes.
+
+Include the tested brief, client versions, results and unverified steps in the PR.
+The installation check validates files. Behavioral review requires running a client.

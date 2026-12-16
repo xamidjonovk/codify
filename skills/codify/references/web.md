@@ -1,11 +1,31 @@
-# Next.js va PWA
+# Next.js and progressive web apps
 
-**Kontrakt.** Next.js App Router + TypeScript asosiy web platforma bo‘lsin. Server Components’ni o‘qish va render uchun, Client Components’ni interaktiv qismlar uchun ishlat. Mikrofon, audio va STT runtime’ini ehtiyojga qarab yukla. OpenAPI’dan frontend tiplari va API kontraktini ol. Biznes qoidalari va authorization FastAPI’da markazlashsin. Server Actions va route handler’larda sessiya va kirishni tekshir. Klientga faqat UI uchun kerakli maydonlarni uzat. Xatoda barqaror kod, tushunarli xabar va request ID qaytar.
+Use the App Router and TypeScript for new web projects. Render read-heavy views
+on the server and keep client boundaries near interaction. Load audio, microphone
+and speech runtimes on demand. Generate types from OpenAPI. Enforce authorization
+in FastAPI and verify sessions at server actions and route handlers. Expose the
+minimum required fields. Return stable error codes, useful copy and request IDs.
 
-**Tezlik.** [vercel-react-best-practices](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices) va [Next.js production checklist](https://nextjs.org/docs/app/guides/production-checklist) bo‘yicha mustaqil so‘rovlarni parallel boshlash, sahifa bo‘yicha code splitting, next/image va next/font’ni tekshir. Birinchi ekranga zarur resursni ustuvor yukla. Eskirgan so‘rovni bekor qil yoki javobini tashla. Katta ro‘yxatni o‘lchab virtualizatsiya qil. Route bo‘yicha JS hajmi va render muddatini oldingi versiya bilan solishtir.
+## Profile the first screen
 
-**Cache.** Ommaviy kontentda tegishli til, parametr va versiyani cache kalitiga kirit. Yozuvdan so‘ng eski qiymatlarni yangila. Shaxsiy API, audio va suhbatni umumiy cache hamda service worker saqlashidan chiqar. Logout va shu qurilmada boshqa hisobga kirishni sinab ko‘r.
+Apply the relevant [React performance rules](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices)
+and [Next.js production checks](https://nextjs.org/docs/app/guides/production-checklist).
+Start independent requests together. Split by route, prioritize critical images
+and fonts and cancel or discard stale responses. Profile list rendering before
+virtualizing. Compare transferred JavaScript and render times to the baseline.
 
-**PWA.** [Next.js PWA](https://nextjs.org/docs/app/guides/progressive-web-apps) uchun HTTPS, manifest, ikonlar va versiyalangan service worker tayyorla. Lokal modelda checksum, hajm limiti va eski versiyani tozalashni ko‘zda tut. Yangilashni faol suhbat tugaguncha kechiktir. Offline rejimda ishlaydigan imkoniyatni ko‘rsat. Navbatdagi yozuvlarni faqat idempotent va konflikt qoidasi aniq bo‘lsa qayta yubor.
+## Define what survives a reload
 
-**Natija.** iOS va Android’da brauzer va o‘rnatilgan PWA’ni, kuchsiz qurilma va sekin tarmoqni sinab ko‘r. [Core Web Vitals](https://web.dev/articles/vitals) uchun real trafikda mobil va desktopni ajratib p75 ni kuzat. Dastlabki maqsadlar LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1. Laboratoriya o‘lchovini alohida belgilab qo‘y.
+Include locale, parameters and version in public cache keys. Invalidate after writes.
+Keep private API responses, chat and audio out of shared and service-worker caches.
+Test logout followed by a different account on the same device.
+
+For a [PWA](https://nextjs.org/docs/app/guides/progressive-web-apps), provide HTTPS,
+a manifest, icons and a versioned service worker. Bound model storage, check
+integrity and evict obsolete versions. Defer activation through active voice calls.
+Explain available offline actions. Replay writes only with idempotency and defined
+conflict resolution.
+
+Test installed and browser modes on iOS and Android, a low-end device and a slow
+network. Separate lab and field results. Start with [Core Web Vitals](https://web.dev/articles/vitals)
+field targets at p75 by device class: LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1.

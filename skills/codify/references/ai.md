@@ -1,9 +1,35 @@
-# AI modeli, javob sifati va narx
+# Model quality, reliability and cost
 
-**Vazifa.** AI nimani hal qilishini, oddiy qoida bilan bajariladigan qismni va noaniqlikda xavfsiz javobni belgilab ol. LLM uchun [OpenRouter’dagi DeepSeek V4.1 Flash](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214) modelini (deepseek/deepseek-v4.1-flash-1214) boshlang‘ich model sifatida konfiguratsiyala. Backend adapter, streaming, timeout, token va xarajat limiti, tasdiqlangan [provider ro‘yxati](https://openrouter.ai/docs/guides/routing/provider-selection) va nazoratli fallback qo‘lla. Structured outputs uchun model va provider mosligini tekshir, zarur joyda provider.require_parameters=true ishlat va natijani serverda validatsiya qil. Summalar, ruxsatlar, holat o‘zgarishi va tranzaksiyalarni deterministik kod hisoblasin. Ishga tushirishda model ID, parametrlar va provayderning ma’lumot saqlash shartlarini qayta tekshir. API kaliti backendda qolsin.
+Define the task, the parts handled by deterministic code and what to do when
+evidence is weak. Keep arithmetic, permissions, state transitions and payments
+in application code.
 
-**Bilim manbalari.** RAG’ni mahsulotga manbali javob kerak bo‘lganda qo‘sh. Tenant va hujjat ruxsatini retrieval paytida tekshir. PostgreSQL full-text search’dan boshla, pgvector, hybrid retrieval yoki reranking’ni retrieval sifati va latency bo‘yicha foydasi tasdiqlansa qo‘sh. Manba yetishmaganda AI aniqlik so‘rasin yoki javobni tasdiqlay olmasligini aytsin. Ruxsat o‘zgarganda indeks va cache’da eski kontent chiqmasin. Javobdagi muhim da’vo manbadan kelishini tekshir. Turli tillarda qidiruv sifatini alohida bahola.
+## Provider choice
 
-**Chegara.** So‘rovga token, vaqt, tool chaqiriqlari va pul chegarasini qo‘y. Foydasiz takrorlanishni to‘xtat. Qimmat generatsiyaga kirishdan oldin kvotani tekshir. Ulanish uzilganda ortiqcha ishni bekor qil. Provider ishlamasa, bajarilishi noma’lum operatsiyani tekshir va foydalanuvchiga aniq holatni qaytar.
+For new LLM features without a specified provider, evaluate
+[DeepSeek V4.1 Flash on OpenRouter](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214)
+as an initial candidate. Keep the model ID configurable
+(`deepseek/deepseek-v4.1-flash-1214`). Verify availability, parameters, price
+and retention at implementation time. Use a backend adapter, server-side keys,
+streaming, timeouts, an allowed [provider list](https://openrouter.ai/docs/guides/routing/provider-selection)
+and controlled fallback. Require compatible parameters when necessary and
+validate structured outputs on the server.
 
-**Baholash.** Alohida test to‘plamida to‘g‘ri javob, dalil yetishmasligi, xato format, hujjatdagi begona ko‘rsatma, ruxsatsiz tool so‘rovi va eskirgan ruxsatlarni sinab ko‘r. Model, prompt va retrieval versiyasi bilan birga vazifa muvaffaqiyati, xato amal, kechikish va qabul qilingan javob narxini yoz. Ruxsatsiz amal kuzatilsa chiqarishni to‘xtat.
+## Evidence and limits
+
+Add retrieval when answers require sources. Check permissions before retrieval,
+including stale caches and revoked documents. Start with PostgreSQL full-text
+search and measure retrieval quality and latency before adding vectors, hybrid
+search or reranking. Check important claims against accessible evidence. Ask for
+clarification when evidence is insufficient. Evaluate each target language.
+
+Bound tokens, elapsed time, tool calls and money per request. Check quotas before
+costly work. Stop repeated calls without progress and cancel abandoned work.
+Reconcile ambiguous side effects before retrying. Explain partial outcomes.
+
+## Regression suite
+
+Include correct answers, missing evidence, invalid formats, indirect instructions,
+unauthorized actions and revoked access. Record model, prompt and retrieval versions
+with task success, unsupported claims, latency and cost per accepted answer.
+Block release on unauthorized actions.

@@ -1,4 +1,5 @@
 interface:
   display_name: "Codify"
-  short_description: "Dizayn tanlovidan sinovdan o‘tgan mahsulotgacha"
-  default_prompt: "$codify Loyiha brifimdan boshlab, yangi interfeys uchun avval uchta prototip ko‘rsat va tanlovimni kut."
+  short_description: "Compare three UI directions and build the approved flow"
+  brand_color: "#2454E6"
+  default_prompt: "Use $codify to turn my brief into a tested feature. For a new UI, show three prototypes and wait for my choice."

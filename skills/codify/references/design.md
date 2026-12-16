@@ -1,13 +1,44 @@
-# Dizayn tanlovi va foydalanuvchi tasdig‘i
+# Compare three ways to finish one task
 
-**Brif.** Repo ichidagi PRODUCT.md, DESIGN.md, brend, mavjud komponentlar, foydalanuvchi tadqiqoti va dizayn fayllaridan borini ol. Eng muhim vazifa, birinchi ekran, asosiy harakat, muvaffaqiyat va xato holatini belgilab ol. Katta noaniqlikda [Superpowers brainstorming](https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md) usulidan foydalan.
+Find the product brief, existing patterns, brand assets and representative content.
+Identify the user, the decision they need to make, their starting point and what
+success looks like. Use synthetic records that match real content lengths.
 
-**Variantlar.** [Design Taste](https://github.com/Leonxlnx/taste-skill) bilan kompozitsiya va tipografiyani, [Impeccable](https://github.com/pbakaus/impeccable) bilan axborot tartibi va foydalanish qulayligini ishlab chiq. Bir xil kontent, holat va vazifa asosida navigatsiya, zichlik va harakat ketma-ketligini o‘zgartir. Har variantda bittadan asosiy ekran va muhim o‘tishni ko‘rsat. Bitta umumiy maket va sinov ma’lumotlaridan foydalan.
+## Prototype the decision
 
-**Misol.** O‘quv markaziga yangi o‘quvchi yozishda A varianti administratorni bosqichma-bosqich yetaklaydi. B variantida guruhlar va ro‘yxatga olish yonma-yon ochiladi. C variantida bo‘sh vaqt tanlangach, qisqa forma ochiladi. Har biri uchun qadamlar soni, mobil qulaylik, xato xavfi va qurish murakkabligini ko‘rsat.
+1. Fix the same user, data, device targets and outcome across A, B and C.
+2. Make each route answer a different user question. Share fixtures and basic
+   components. Keep the prototype isolated from production services.
+3. Render the main screen and one consequential transition per route. Show
+   screenshots or a working preview. If rendering is unavailable, give the user
+   inspectable wireframes and disclose what you could not verify.
+4. Compare effort, accessibility, error risk and implementation cost. Recommend
+   one direction for this audience. Ask which route or combination to keep.
+   Wait for the decision. Feedback on one option is a request to revise it.
+5. Record the approved route, requested changes and unresolved constraints
+   in the project's existing design notes. Build only that direction.
 
-**Birinchi topshirish.** A, B va C uchun ishlaydigan preview yoki render qilingan ekranlarni ko‘rsat. Brauzer bo‘lmasa, ko‘rish mumkin bo‘lgan maket ber va tekshirilmagan qismini ayt. “Qaysi yo‘nalishni tasdiqlaysiz? A, B, C yoki aniq kombinatsiya?” deb so‘ra. Javob kelguncha production kodi, migratsiya va integratsiyani boshlama. Tuzatish so‘ralsa, tegishli maketni yangila.
+### Example · Booking the last seat
 
-**Tanlovdan so‘ng** tasdiqlangan variantni, o‘zgartirishlarni, dizayn tokenlari va komponent holatlarini bitta joyda qayd et. Haqiqiy o‘zbekcha matn, uzun ism, bo‘sh ro‘yxat, sekin yuklanish, ruxsat rad etilishi va saqlash xatosini ko‘rsat. Xatoda kiritilgan qiymatlarni saqla.
+| Route | User's first question | Prototype | Trade-off |
+| --- | --- | --- | --- |
+| A · Guide | What do I do next? | Pick a class, then review | Clear for newcomers, extra step for regulars |
+| B · Compare | Which class fits? | All classes with inline booking | Quick scanning, more competing actions |
+| C · Schedule | When am I free? | Choose a time on a day view | Good for fixed schedules, harder to compare classes |
 
-**Tekshiruv.** [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) mezonlari bo‘yicha klaviatura, fokus, ekran o‘qigich, kontrast, matnni kattalashtirish va harakatni kamaytirish rejimini sinab ko‘r. [Playwright CLI](https://github.com/microsoft/playwright-cli) yoki mavjud brauzer vositasida asosiy oqimni bajar. Tasdiqlangan ko‘rinish bilan mobil va desktop tasvirlarini taqqosla. Farqlarni tuzat va qayta tekshir.
+A request like “B with the summary from A” is a valid choice. Record the combination
+and move forward. A small correction to an existing screen needs a focused patch.
+
+## Refine the selected flow
+
+Use [Design Taste](https://github.com/Leonxlnx/taste-skill) for art direction,
+typography and visual hierarchy, then [Impeccable](https://github.com/pbakaus/impeccable)
+for critique, accessibility and polish. Prefer the project's established tokens.
+Check long names, localized dates, empty content, slow loading, denial, conflict
+and retry. Preserve valid input on failure.
+
+Use an available browser or [Playwright CLI](https://github.com/microsoft/playwright-cli)
+to compare desktop and small-screen captures with the approved design. Walk the
+task with a keyboard. Check focus after transitions, announcements, contrast,
+zoom, touch targets and reduced motion against [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/).
+Record manual checks separately from automation.

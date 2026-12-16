@@ -1,11 +1,35 @@
-# Sinov, yuklama va topshirish
+# Release evidence
 
-**Tekshiruv tanlovi.** O‘zgarish doirasida formatter, lint, typecheck, test va production build’ni ishga tushir. Unit, real PostgreSQL integration, API contract va web E2E testlarida asosiy biznes oqimlarini tekshir. Cross-tenant so‘rovlar, takroriy operatsiyalar, noto‘g‘ri AI tool argumentlari va ruxsatsiz harakatlar bloklanishi uchun regression test qo‘sh. CI’da tegishli tekshiruvlar o‘tsin. Tashqi integratsiya sinovida mock va haqiqiy test muhiti natijalarini ajrat.
+Select checks proportional to the change. Preserve a failing case for every
+material regression. Run the applicable formatter, lint, type checks, unit tests,
+real PostgreSQL integration, contracts, browser flows and production build.
+Distinguish mocks from live integrations. Include cross-tenant access, replay
+and malformed tool arguments where applicable.
 
-**Yuklama sharti.** Sinovdan oldin qurilma, server, ma’lumot hajmi, oqimlar ulushi, RPS, faol sessiyalar, davomiylik, p95/p99 va xato ulushi maqsadini belgila. Trafik noma’lum bo‘lsa taxminni yozib, yuklamani bosqichma-bosqich oshir. [k6 thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/) yoki mavjud vosita bilan qabul chegaralarini avtomatlashtir. Tashqi pulli API’ni yuklama testida limitli simulyatsiya qil.
+## Capacity
 
-**Sig‘im va barqarorlik.** Peak, spike va soak testlarini productionga o‘xshash muhitda bajar. p50/p95/p99, throughput, error rate, DB pool bandligi, event-loop lag, queue vaqti, CPU/RAM hamda sessiya xarajatini hisobot qil. DB sekinlashishi, LLM ishlamay qolishi, TTS queue to‘lishi va klient uzilishini sinab, tiklanish hamda resurslar bo‘shatilishini tekshir. Navbat to‘lsa boshqariladigan rad javobi, vaqtinchalik xatoda cheklangan backoff va jitter qo‘lla. Eng yuqori barqaror yuk, birinchi buzilgan mezon va bitta muvaffaqiyatli operatsiya narxini ko‘rsat.
+Define the environment, dataset, request mix, concurrency, throughput, duration,
+tail latency and tolerated errors before testing. For unknown traffic, document
+assumptions and ramp gradually. Use a safe staging environment and
+[k6 thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/) or existing
+instrumentation. Simulate metered providers for load tests and report that boundary.
 
-**Chiqarish.** OpenTelemetry bilan API, DB, worker va AI vaqtlarini bog‘la. Readiness, health check, resurs limiti, signal va rollback shartini tekshir. Yangi sxema va eski servis mosligini sinab ko‘r. Tasdiqlangan chiqarishda avval kichik trafikda kuzat. Xato oshsa qaytish rejasini bajar. Ishlab turgan muhitga o‘zgartirish vakolatini alohida tekshir.
+During peak, spike and soak tests, track p50, p95, p99, throughput, errors, pool
+waits, event-loop lag, queue times, CPU, RAM and unit cost. Exercise slow databases,
+provider loss, saturated queues and disconnected clients. Bound retries to transient
+idempotent work with backoff and jitter. Check recovery and resource reclamation.
+Report the highest stable load observed and the first failed threshold.
 
-**Yakuniy hisobot.** Har qabul mezoniga natija, dalil va qayta tekshirish buyrug‘ini bog‘la. Holatlar “o‘tdi”, “yiqildi”, “tekshirilmagan” yoki “tatbiq etilmaydi” bo‘lsin. UI uchun tasvir, yuklama uchun muhit va o‘lchov, migratsiya uchun tiklash qadami ber. Qolgan muammo, oqibat va keyingi zarur qadamni ayt. Kritik oqim singan, ruxsatsiz amal mumkin yoki ma’lumot yo‘qolishi kuzatilgan bo‘lsa release’ni to‘xtat.
+## Rollout
+
+Trace API, database, worker and model time without private payloads. Check health,
+readiness, resource limits, rollback triggers and old client compatibility. Verify
+authorization before rollout. For an approved staged rollout, start small, observe
+and follow the rollback plan on regression.
+
+## Handoff
+
+For each acceptance criterion, supply the observed outcome, reproducible evidence
+and status (passed, failed, unverified or inapplicable). Include screenshots for UI,
+environment for benchmarks and recovery steps for migrations. Explain unresolved
+impact. Block release on broken critical paths, unauthorized actions or data loss.

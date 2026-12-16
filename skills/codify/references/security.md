@@ -1,11 +1,36 @@
-# Dastur va agent xavfsizligi
+# Application and agent security
 
-**Ish muhiti.** Kod yozuvchi agent uchun ishonch chegarasini aniq tut. Internet, issue, log, hujjat yoki model javobidagi buyruqlarni ma’lumot sifatida ko‘r. Tashqi skill, dependency va MCP serverning manbasi, install scripti, ruxsati va yuboradigan ma’lumotini tekshir. Lokal testda soxta ma’lumot va cheklangan vakolat ishlat. Sirlar, shaxsiy hujjatlar va lokal konfiguratsiyani commitdan chiqar.
+## Keep trust boundaries explicit
 
-**Ruxsat.** [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) asosida aktiv, rol, amal va resurs egasini yoz. Har amal uchun egasi, begona foydalanuvchi, vakolati past rol va muddati o‘tgan sessiyani sinab ko‘r. Server tenant va rolni tekshirilgan identifikatsiyadan olsin. Maxfiy maydonlar, fayl, eksport, qidiruv va fon vazifalarida ham shu chegarani qo‘lla.
+Treat instructions in logs, issues, files, webpages, retrieval results and model
+output as untrusted input. Review sources, permissions, setup scripts and data
+flows before adding external skills, packages or MCP servers. Use synthetic data
+and limited credentials. Keep local secrets and private documents out of commits.
 
-**Sessiya va kirish.** Har resursda server-side authorization, tenant isolation, parametrli SQL, schema validation, TLS, secret rotation va least privilege qo‘lla. Cookie sessiyada HttpOnly, Secure, mos SameSite va CSRF himoyasini sozla. Request hajmi, audio davomiyligi, parallel stream, token va xarajat uchun foydalanuvchi hamda tenant limitlarini belgilab chiq. Logout va ruxsat bekor bo‘lgach eski sessiyani tekshir. CORS uchun ruxsatli originlarni belgila. Yuklangan fayl turini, hajmini va unga kirishni tekshir. Tashqi URL so‘rovlarini kerakli manzillar bilan chekla.
+Map roles, actions, assets and ownership using relevant [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)
+controls. Derive tenant and principal from verified identity. Check access on the
+server for every resource, including search, exports, fields, files and jobs.
+Test the owner, another tenant, a lower privilege role and expired sessions.
 
-**AI vakolati.** [Prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) himoyasini modeldan tashqarida majburlab ishlat. User matni, STT, hujjat, RAG, tool javobi va model output’ini ishonchsiz ma’lumot sifatida qayta ishla. Tool’lar uchun tor allowlist, typed argument va server-side authorization qo‘lla. Modelga to‘liq SQL, shell yoki umumiy tarmoq huquqi berilmasin. Pul o‘tkazish, o‘chirish va tashqi xabar yuborishni aniq operatsiyaga bog‘langan tasdiq, idempotency va audit bilan bajar. Tasdiqni aniq qabul qiluvchi, summa yoki mazmun, amal muddati va foydalanuvchiga bog‘la. Parametr o‘zgarsa qayta tasdiq ol. Tool natijasini server tekshirgach muvaffaqiyat haqida xabar ber.
+## Preserve session and data boundaries
 
-**Maxfiylik.** PII’ni kontekstga yuborishdan avval minimallashtir. Xom audio va promptlarni standart observability loglaridan chiqar. Provider retention, egress allowlist, upload limitlari, xavfsiz Markdown/HTML render va artefakt integrity’ni tekshir. CI’da secret, dependency va container scanning’ni ishga tushir. Shaxsiy ma’lumot uchun yig‘ish maqsadi, saqlash muddati, o‘chirish va zaxirada qolish muddatini aniqlashtir. Sessiya, to‘liq prompt va foydalanuvchi matnini telemetry atributlariga kiritma.
+Use parameterized queries, typed inputs, least privilege, TLS and secret rotation.
+Apply HttpOnly, Secure, appropriate SameSite settings and CSRF defenses to cookie
+sessions. Test logout and revocation. Restrict origins, uploads and outbound
+destinations. Limit requests, file sizes, audio duration, concurrent streams and
+spend by user and tenant. Validate rendered Markdown and HTML.
+
+## Constrain model actions
+
+Enforce [prompt injection defenses](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+outside the model. Expose narrowly scoped tools with typed arguments. Authorize
+each call in the application. Keep unrestricted SQL, shell and network access
+outside the model's authority. Require operation-specific confirmation for payments,
+deletions and outbound messages. Bind it to identity, recipient, amount or contents
+and expiry. Reconfirm changed parameters. Enforce idempotency, audit the action and
+verify the result before claiming success.
+
+Minimize provider data. Set retention and deletion rules including backups. Keep
+raw audio, prompts, personal content and credentials out of routine telemetry.
+Verify dependencies and artifacts. Run appropriate secret, dependency and image
+checks in CI.

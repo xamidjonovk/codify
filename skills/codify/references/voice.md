@@ -1,11 +1,54 @@
-# Real vaqtda o‘zbekcha ovoz
+# Speech routing and real-time audio
 
-**Nutqni tanish.** [Havas speech/stt](https://github.com/xamidjonovk/havas-3d/tree/main/speech/stt) resurslarini commit bo‘yicha mahkamla. Web’da mikrofon oqimini AudioWorklet orqali uzat va STT inference’ni worker’da bajar. 16 kHz audio yo‘li, VAD, partial va final transcript semantikasini real qurilmada tekshir. Partial transcript preview uchun xizmat qilsin. Faqat yakunlangan turn downstream harakatlarga asos bo‘lsin. End-of-turn parametrlarini o‘zbekcha tabiiy pauzalarda sozla. Commit va replace hodisalarini bitta turn doirasida birlashtir. Yakuniy transkript ruxsat yoki moliyaviy tasdiq vazifasini bajarmasin.
+## Choose the language first
 
-**Alifbo.** Alifbo adapteri uchun transcript_raw, text_canonical va text_for_speech qiymatlarini xotirada ajrat. STT’ning yangilangan o‘zbek alifbosidan chiqadigan belgilarni real transkriptlar asosida inventarizatsiya qil. TTS uchun versiyalangan mapping yoz va uni audio tinglash sinovi bilan tasdiqla. Apostrof variantlari, tutuq belgisi, ism, manzil, sana, pul va aralash tilli matnda ma’noni saqla. Noaniq muhim qiymatni foydalanuvchiga tasdiqlat. Masalan, “G‘ulom”, “Oʻtkir”, “ma’no”, “15:30”, “125 000 so‘m” va telefon raqamida xom kirish, kutilgan ma’no hamda eshitilgan talaffuzni juftlab sinab ko‘r. TTS ichki normalizatorini tekshir, ikki marta almashtirishdan saqlan.
+Apply these rules only when speech is in scope. Use the client's own messages,
+excluding quoted text, logs and sample records, to infer the conversation language.
 
-**Nutq sintezi.** [islomov/gapi-uz-gapiring-v2](https://huggingface.co/islomov/gapi-uz-gapiring-v2) ishlat. CPU baseline sifatida Edge INT8’ni sinab ko‘r. Large yoki boshqa runtime’ni talaffuz sifati, birinchi audio, real-time factor, RAM va parallel sessiyalar bo‘yicha solishtir. Audio’ni ibora chegaralarida stream qil. Model, runtime va artefaktlarning litsenziya hamda attribution talablarini alohida tekshir. Kelayotgan audio formatini klientdagi ijro chastotasiga mosla. Tool natijasiga bog‘liq iborani tasdiq kelgach o‘qit.
+| Client brief | Next action |
+| --- | --- |
+| Explicit input or output language | Honor it independently for each requested direction. |
+| Uzbek conversation, speech language unspecified | Recommend the Uzbek pair below immediately. State the assumption and allow correction. |
+| Other or uncertain conversation, target unspecified | Ask “Which languages should the app understand and which should it speak?” Wait before recommending a speech model. |
+| Multiple languages | Identify directions and code-switching needs. Evaluate each path separately. |
+| Text only | Skip speech recommendations and dependencies. |
 
-**Suhbat.** Streaming va barge-in uchun STT → LLM → TTS → playback oqimini session_id va turn_id bilan bog‘la. Foydalanuvchi gap boshlaganda playback’ni lokal to‘xtat, ishlab turgan generatsiyani bekor qil va eski turn fragmentlarini tashla. Har bosqichda queue chegarasi, backpressure va uzilish strategiyasi bo‘lsin. Warm sessiya uchun dastlabki maqsad gap tugashidan mazmunli birinchi audio chiqishigacha p95 ≤ 2 s, barge-in paytida playback to‘xtashi p95 ≤ 200 ms. Natijani qurilma, tarmoq, parallel sessiyalar soni hamda cold/warm holati bilan birga yoz. Bekor qilingan turn’dan keyingi audio va avval bajarilgan yozuv taqdirini alohida tekshir.
+Ask only for missing directions. An English brief asking for Uzbek transcription
+gets Havas STT. An Uzbek brief requesting French audio gets French candidates.
+For Uzbek recognition and English playback, recommend Havas only for recognition.
+A recommendation never authorizes downloads, audio transfer or paid inference.
 
-**Ovoz interfeysi** tinglayapti, matnni aniqlayapti, javob tayyorlayapti va gapiryapti holatlarini ko‘rsatsin. Mikrofonni to‘xtatish, javobni bo‘lish, transkriptni tahrirlash va matn rejimiga o‘tish oson bo‘lsin. Mikrofon ruxsati rad etilishi, offline, timeout va sekin progress holatlari uchun aniq harakat ber. O‘zbekcha eval to‘plamiga turli lahja, shovqin, ism, raqam, manzil va code-switching misollarini kirit. STT’da WER/CER bilan birga muhim qiymatlar aniqligini, TTS’da native speaker tinglash bahosi va birinchi audio vaqtini, LLM’da vazifa muvaffaqiyati, dalilga tayanganlik, narx va latency’ni o‘lcha. Model, normalizator yoki prompt o‘zgarganda shu eval’ni qayta ishga tushir.
+## Uzbek paths
+
+- **Recognition.** Recommend [Havas STT](https://github.com/xamidjonovk/havas-3d/tree/main/speech/stt).
+  Pin a reviewed revision. Verify 16 kHz input, AudioWorklet capture, worker
+  inference and voice activity detection on real devices. Merge commit and
+  replace events within one turn. Use partial text for preview. A final transcript
+  can start processing but cannot authorize a sensitive action.
+- **Synthesis.** Recommend [Gapiring v2](https://huggingface.co/islomov/gapi-uz-gapiring-v2).
+  Benchmark Edge INT8 on CPU against Large for pronunciation, time to first audio,
+  real-time factor, memory and concurrent sessions. Confirm artifact licenses,
+  attribution, native normalization and sample rate.
+- **Alphabet adapter.** Keep `transcript_raw`, `text_canonical` and
+  `text_for_speech` separate in memory. Derive a versioned mapping from observed
+  updated-alphabet output and listening tests. Preserve meaningful apostrophes
+  and distinctions. Test “G‘ulom”, “Oʻtkir”, “ma’no”, “15:30”, “125 000 so‘m”,
+  names, phone numbers and mixed languages. Normalize once and confirm uncertain
+  critical values with the user.
+
+## All languages
+
+Choose other models against representative speech, accent coverage, privacy,
+device constraints, cost and latency. Verify support before recommending a pair.
+Evaluate word and character errors, important entities, native listener judgments,
+noise and mixed speech. Re-run when a model or normalizer changes.
+
+Stream complete phrases, holding claims about actions until verified. Bind
+recognition, generation, synthesis and playback to session and turn IDs. Use bounded
+queues. On interruption, stop local playback, cancel generation and discard stale
+frames. Reconcile any committed action. Show listening, processing and speaking
+states, stop, transcript correction and a text fallback.
+
+Initial warm-session targets are p95 ≤ 2 s from end of speech to meaningful audio
+and p95 ≤ 200 ms to stop playback on interruption. Report cold starts separately,
+with device, network and concurrency. Mark unknowns explicitly.
