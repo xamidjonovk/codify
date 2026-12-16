@@ -21,8 +21,19 @@ function readRun(file) {
   return tasks
 }
 
+function unmatchedConditions(before, after) {
+  const fields = ['model', 'commit', 'acceptanceSuiteHash', 'currency']
+  const rows = [...before.values()]
+  return fields.filter(field => rows.some(row => {
+    const value = row[field]
+    return typeof value !== 'string' || !value.trim() || value !== after.get(row.id)[field]
+  }))
+}
+
 function summarize(tasks) {
   const rows = [...tasks.values()]
+  const currencies = new Set(rows.map(row => row.currency).filter(value => typeof value === 'string' && value.trim()))
+  requireValid(currencies.size <= 1, 'Cannot sum costs in different currencies')
   const sum = field => rows.reduce((total, row) => total + row[field], 0)
   const accepted = rows.filter(row => row.accepted).length
   const tokens = sum('input') + sum('output')
@@ -44,12 +55,13 @@ try {
   const lostPasses = [...before.values()].filter(row => row.accepted && !after.get(row.id).accepted).length
   const baseline = summarize(before)
   const candidate = summarize(after)
-  const comparable = baseline.accepted > 0 && candidate.accepted > 0 && lostPasses === 0
+  const unmatched = unmatchedConditions(before, after)
+  const comparable = !unmatched.length && baseline.accepted > 0 && candidate.accepted > 0 && lostPasses === 0
   const change = field => comparable && baseline[field] > 0
     ? 100 * (candidate[field] / baseline[field] - 1)
     : null
   const report = {
-    baseline, candidate, lostPasses, comparable,
+    baseline, candidate, lostPasses, comparable, unmatchedConditions: unmatched,
     costPerAcceptedChangePct: change('costPerAccepted'),
     tokensPerAcceptedChangePct: change('tokensPerAccepted')
   }

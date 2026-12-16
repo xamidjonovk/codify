@@ -27,8 +27,11 @@ sessions and restart recovery. Compare saved settings with live provider state.
 Correct stale setup and recovery instructions.
 
 Trace API, database, worker and model time without private payloads. Check health,
-readiness, resource limits and old clients. Verify rollout authority. Stage
-approved changes gradually and roll back on agreed triggers.
+readiness, resource limits and old clients. Follow the project's release path
+within existing authorization. Stage changes gradually and roll back on agreed
+triggers. Verify the deployed revision and affected journey with a safe check.
+Report build, deployment, publication and live verification separately when
+they differ. A health check alone proves only availability.
 
 ## Handoff
 

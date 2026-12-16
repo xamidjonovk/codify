@@ -2,7 +2,8 @@
 
 Reuse existing components for extensions and fixes. Follow approved references
 directly. If the user delegates the choice, select and build the best fit.
-Compare prototypes only when the user still needs to choose.
+For open decisions, show one prototype to validate a direction or two to three
+when distinct workflows merit comparison. Honor a requested count.
 
 ## Prototype the decision
 
@@ -13,8 +14,8 @@ Compare prototypes only when the user still needs to choose.
    screenshots or a working preview. If rendering is unavailable, give the user
    inspectable wireframes and disclose what you could not verify.
 4. Compare effort, accessibility, error risk and implementation cost. Recommend
-   one direction for this audience. Ask which route or combination to keep.
-   Wait for the decision. Feedback on one option is a request to revise it.
+   one direction for this audience. Wait only for a choice the user needs to make.
+   Answer questions about the rationale without assuming a revision request.
 5. Record the approved route, requested changes and unresolved constraints
    in the project's existing design notes. Build only that direction.
 
@@ -31,9 +32,9 @@ and move forward.
 
 ## Refine the selected flow
 
-Use [Design Taste](https://github.com/Leonxlnx/taste-skill) for art direction,
-typography and visual hierarchy, then [Impeccable](https://github.com/pbakaus/impeccable)
-for critique, accessibility and polish. Prefer the project's established tokens.
+When useful and installed, use [Design Taste](https://github.com/Leonxlnx/taste-skill)
+for visual hierarchy or [Impeccable](https://github.com/pbakaus/impeccable)
+for critique and accessibility. Prefer the project's established tokens.
 Check long names, localized dates, empty content, slow loading, denial, conflict
 and retry. Preserve valid input on failure.
 
@@ -45,10 +46,9 @@ Record manual checks separately from automation.
 
 ## Skill selection and production handoff
 
-Check the installed skill registry before adding dependencies. For a new UI, if
-Impeccable or Design Taste is missing, review its linked official source, version,
-requested permissions and scripts. Install project-locally within authorization.
-If unavailable, follow the checks here. Load only the instructions needed now.
+The checks here work independently. Only install a skill for a concrete need,
+within project authorization, after reviewing its source, version, permissions
+and scripts. Load only the instructions needed now.
 Use reference images and original assets with appropriate rights.
 
 Treat marketing, operational and mobile screens as different contexts. Preserve
