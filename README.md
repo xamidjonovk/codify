@@ -17,6 +17,7 @@ Describe the problem in your own language. Codify helps your agent identify the 
 | Stable APIs and databases | Concurrent writes preserve invariants. A retry after a lost response returns the original result |
 | High performance | A before-and-after run with the same workload, p95/p99, errors, saturation and cost per success |
 | AI quality | Held-out cases, grounded answers, bounded tool calls and a rollback path |
+| Agent loops | Parallel workers share a budget. Approval can be revoked and a lost response never duplicates the write in the [LangGraph example](skills/codify/scripts/langgraph_check.py). |
 | Web and mobile usability | A real task on a small screen, an interrupted session and an accessible recovery path |
 | Efficient coding | Targeted reads, focused patches and spend per accepted task across all attempts |
 
@@ -85,9 +86,9 @@ Codify reads guides on demand, looks up symbols before opening large files and k
 
 | Instruction text | Tokens |
 | --- | ---: |
-| Skill entry point | 758 |
-| Example database task with backend, data, security, quality and release guides | 3,490 |
-| Entry point and all 14 guides | 8,729 |
+| Skill entry point | 791 |
+| Example database task with backend, data, security, quality and release guides | 3,523 |
+| Entry point and all 15 guides | 9,753 |
 
 These are static text sizes. To reproduce, normalize Markdown files to LF, encode each file separately with `js-tiktoken@1.0.21` and `o200k_base`, then sum the lengths for the selected files. Actual session costs also include client instructions, code, tool results and model output. Claude uses its own tokenizer.
 
@@ -101,7 +102,7 @@ Use [matching task IDs and run metadata](skills/codify/references/context.md#com
 
 ## Engineering guides
 
-The [entry point](skills/codify/SKILL.md) selects from 14 guides. Existing projects keep their stack. Greenfield defaults are a FastAPI modular monolith, PostgreSQL and Next.js PWA. Add Expo when native capabilities matter.
+The [entry point](skills/codify/SKILL.md) selects from 15 guides. Existing projects keep their stack. Greenfield defaults are a FastAPI modular monolith, PostgreSQL and Next.js PWA. Add Expo when native capabilities matter.
 
 | Work | On-demand guides |
 | --- | --- |
@@ -109,11 +110,24 @@ The [entry point](skills/codify/SKILL.md) selects from 14 guides. Existing proje
 | Service and storage | [Backend](skills/codify/references/backend.md) · [PostgreSQL](skills/codify/references/data.md) |
 | User experience | [Design](skills/codify/references/design.md) · [Web](skills/codify/references/web.md) · [Mobile](skills/codify/references/mobile.md) |
 | Intelligence | [AI engineering](skills/codify/references/ai.md) · [Speech routing](skills/codify/references/voice.md) · [Context and token budgets](skills/codify/references/context.md) |
+| Agent systems | [LangGraph, delegation, handoffs and recovery](skills/codify/references/agents.md) |
 | Production | [Security](skills/codify/references/security.md) · [Performance](skills/codify/references/performance.md) · [Release and recovery](skills/codify/references/release.md) |
 
 For new LLM features, [DeepSeek V4.1 Flash on OpenRouter](skills/codify/references/ai.md#provider-choice) is the recommended default when requirements allow. Choose your own model, provider or both. Existing configurations stay in place unless you request a change.
 
 For voice work, Codify honors explicit recognition and synthesis languages independently. In an Uzbek conversation with unspecified voice targets it recommends Havas STT and Gapiring v2 for the requested directions. Otherwise it asks which languages the product must understand and speak.
+
+## Try a multi-agent workflow
+
+```text
+$codify Build a LangGraph quoting assistant. Check stock and pricing in parallel.
+Retry only missing results within a shared budget. Require approval before saving
+the quote. Prove that a lost response cannot create a duplicate.
+```
+
+Run `uv run skills/codify/scripts/langgraph_check.py -v` for a local example.
+It runs a real graph with simulated workers and storage. The first run downloads
+dependencies into an isolated environment. No model key or paid service is needed.
 
 ## Help improve Codify
 

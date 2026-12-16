@@ -1,6 +1,6 @@
 ---
 name: codify
-description: "Turn startup ideas into working software or improve an existing product. Use for product scoping, architecture, UI decisions, secure implementation, AI features, performance, token costs and release verification."
+description: "Turn startup ideas into working software or improve an existing product. Use for product scoping, architecture, UI, secure implementation, AI agents, LangGraph and multi-agent systems, performance, token costs and release verification."
 license: MIT
 ---
 
@@ -51,6 +51,7 @@ and verification to the risk. Honor review-only and planning requests.
 | Integrity, queries, schema changes | [PostgreSQL](references/data.md) |
 | Browser or native client | [Web](references/web.md) or [mobile](references/mobile.md) |
 | LLM defaults, dialogue, retrieval, tools | [AI](references/ai.md) |
+| Agent loops, LangGraph, orchestration, handoffs | [Agent engineering](references/agents.md) with AI and security |
 | Speech languages and model selection | [Voice](references/voice.md) |
 | Identity, data, integrations or AI | [Security](references/security.md) before implementation |
 | Latency, load or reliability | [Performance](references/performance.md) |

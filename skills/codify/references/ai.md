@@ -4,6 +4,9 @@ Define the task, the parts handled by deterministic code and what to do when
 evidence is weak. Keep arithmetic, permissions, state transitions and payments
 in application code.
 
+For repeated tool use, autonomous decisions or delegation, follow
+[agent engineering](agents.md). Keep the same provider policy across workers.
+
 ## Provider choice
 
 Honor the requested model and provider independently. For an unspecified choice,

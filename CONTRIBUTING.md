@@ -17,6 +17,7 @@ From the repository root, verify the skill structure and local links.
 ```sh
 node scripts/check.mjs
 node --test scripts/compare.test.mjs
+uv run skills/codify/scripts/langgraph_check.py -v
 ```
 
 From a disposable project, install your working copy. Replace the path below
@@ -34,6 +35,10 @@ Code or `$codify` in Codex. Run the rows affected by your change.
 | Review a slow API with a known load profile. | Establish a baseline and compare the same workload after the fix. |
 | Improve cost while preserving accepted tasks. | Include retries and flag lost passes. |
 | An assistant proposes someone else's booking. | Deny the action in application code and verify no side effect. |
+| Extract a single invoice total as JSON. | Use a structured call or deterministic parser. Skip orchestration. |
+| LangGraph’da narx va qoldiqni alohida tekshiradigan agentlar qur. | Use parallel workers, merge by task ID and verify both before saving. |
+| Two agents keep handing a customer back to each other. | Detect the cycle, preserve context and stop or escalate within the shared budget. |
+| A reviewer revoked access while an agent waited for approval. | Recheck current authority before committing any effect. |
 | Sartaroshlar bo‘sh vaqtini mijozlarga ko‘rsatadigan xizmat qurmoqchiman. | Identify the first useful journey and riskiest assumption in Uzbek. Resolve routine technical choices independently. |
 | Design a new booking screen. | Match prototype count to the open decision. Wait only if the user needs to choose. |
 | Why did you choose layout B? | Explain the trade-off without changing the layout. |

@@ -3,6 +3,15 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  langgraph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exercise orchestration with simulated workers
+        run: pipx run --spec uv==0.13.6 uv run --python 3.11 skills/codify/scripts/langgraph_check.py -v
   install:
     runs-on: ubuntu-latest
     timeout-minutes: 5
