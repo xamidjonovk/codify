@@ -7,6 +7,9 @@ in application code.
 For repeated tool use, autonomous decisions or delegation, follow
 [agent engineering](agents.md). Keep the same provider policy across workers.
 
+For prediction, vision or embedding selection, use [model selection](ml.md)
+or [vision](vision.md). The provider default below applies only to LLMs.
+
 ## Provider choice
 
 Honor the requested model and provider independently. For an unspecified choice,

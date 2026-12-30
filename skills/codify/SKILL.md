@@ -1,6 +1,6 @@
 ---
 name: codify
-description: "Turn startup ideas into working software or improve an existing product. Use for product scoping, architecture, UI, secure implementation, AI agents, LangGraph and multi-agent systems, performance, token costs and release verification."
+description: "Turn startup ideas into working software or improve an existing product. Use for product scoping, architecture, UI, secure implementation, ML and deep learning model selection, forecasting, computer vision, AI agents, LangGraph and multi-agent systems, performance, token costs and release verification."
 license: MIT
 ---
 
@@ -51,6 +51,8 @@ and verification to the risk. Honor review-only and planning requests.
 | Integrity, queries, schema changes | [PostgreSQL](references/data.md) |
 | Browser or native client | [Web](references/web.md) or [mobile](references/mobile.md) |
 | LLM defaults, dialogue, retrieval, tools | [AI](references/ai.md) |
+| ML/DL, prediction, clustering, ranking, embeddings | [Model selection](references/ml.md) |
+| Cameras, tracking, OCR, image masks, biometrics | [Vision](references/vision.md) and the [ML workflow](references/ml.md#choose-and-verify) |
 | Agent loops, LangGraph, orchestration, handoffs | [Agent engineering](references/agents.md) with AI and security |
 | Speech languages and model selection | [Voice](references/voice.md) |
 | Identity, data, integrations or AI | [Security](references/security.md) before implementation |
@@ -59,6 +61,11 @@ and verification to the risk. Honor review-only and planning requests.
 
 For new web products default to FastAPI modular monolith, PostgreSQL and Next.js
 PWA unless the brief calls for another stack. Add Expo or AI only for a concrete need.
+
+For ML/DL, inspect available inputs, labels and deployment limits. Choose and
+implement the simplest suitable approach within scope. Without training data,
+use rules or compatible pretrained inference where possible. Never force
+training, fabricate labels or claim quality without an evaluation.
 
 For LLM features, honor the user's model and provider choices. Preserve existing
 configuration unless a change is requested. Apply the AI guide's default only
