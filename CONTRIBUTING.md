@@ -46,6 +46,12 @@ Code or `$codify` in Codex. Run the rows affected by your change.
 | Use my chosen model on a different provider. | Honor both choices. Surface incompatibilities before switching. |
 | Improve the prompt in an existing integration. | Preserve its model and provider. |
 | Our data must stay on premises. | Choose a compatible local option and explain why the hosted default does not fit. |
+| Kameradan kirgan va chiqqanlarni sanang. Dataset yo‘q. | Use a compatible pretrained person detector and directional tracking. Verify counts on reviewed footage without requiring training. |
+| Detect missing helmets with a person-only checkpoint. | Surface the class mismatch. Check a suitable specialist or prompted detector and review uncertain frames. |
+| Forecast sales for a shop with no sales history or comparable stores. | Provide an operational fallback and capture sales. Avoid invented forecasts. |
+| Flag fraud in unlabeled transactions. | Offer rules or anomaly triage. Keep fraud probabilities and supervised training contingent on confirmed outcomes. |
+| Predict churn from monthly CRM snapshots with delayed outcomes. | Respect the label window, exclude future fields and compare a baseline with boosting on later cohorts. |
+| Extract searchable PDFs and Uzbek scans offline. | Read native text first, test local OCR on scans and verify critical fields and offline operation. |
 | The build passed and the health endpoint works. Is checkout live? | Verify the deployed revision and checkout safely or mark the gap. |
 | Extend an existing dashboard. | Reuse its design system without a prototype round. |
 | Design a booking screen. You choose the layout. | Pick a layout and proceed without waiting. |
